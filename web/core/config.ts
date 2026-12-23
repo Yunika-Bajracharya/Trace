@@ -4,7 +4,7 @@ import type { EvaluatorType, Severity, Status } from "./types.ts";
 
 export const SITE = {
   name: "Trace",
-  tagline: "Trace: how AI developers respond to safety findings",
+  tagline: "Trace: how AI developers respond to risk findings",
   description: "A public record of risks identified through evaluations of AI models, and of how each developer responds.",
   // A dark bar across the top of every page, for example "Preview: sample data". Empty hides it.
   notice: "",

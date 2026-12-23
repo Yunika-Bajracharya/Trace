@@ -36,7 +36,7 @@ const commas = (items: ReactNode[]) => items.flatMap((x, i) => i ? [", ", x] : [
 
 export default async function Page(props: Props) {
   const f = await find(props), same = findings.filter(o => o.report.id === f.report.id && o !== f), press = coverage(f.coverage), { text, quote } = textOf(f.id);
-  return <><div className="wrap crumb"><Link href="/findings">Risk findings</Link> / <Link href={link.developer(f.developer)}>{f.developer}</Link></div>
+  return <div className="detail"><div className="wrap crumb"><Link href="/findings">Risk findings</Link> / <Link href={link.developer(f.developer)}>{f.developer}</Link></div>
   <section className="wrap record"><h1>{f.headline}</h1><p className="verdict"><Glyph status={f.status} /><span>{verdict(f)}</span></p><Steps f={f} /></section>
   <section className="wrap two"><div><div className="full-text"><Heading title="Finding" /><p>{text}</p>
     <figure><figcaption>Supporting quote</figcaption><blockquote cite={f.report.url}>{quote}</blockquote><p className="soft">From <OutLink href={f.report.url}>{f.report.title}</OutLink></p></figure></div>
@@ -54,5 +54,5 @@ export default async function Page(props: Props) {
     <p className="soft aside-note">The headline is a plain-language summary by Trace. Full results are in the original report.</p>
     <div className="actions"><a className="btn" href={f.report.url} target="_blank" rel="noopener">Read the original report</a>
       <CopyCitation text={`${SITE.name}, record ${f.id}: “${f.headline}”. Status as of ${showDate(site.as_of)}: ${STATUS[f.status].name.toLowerCase()}.`} /></div></aside></section>
-  {same.length > 0 && <section className="wrap"><Heading title="From the same report" /><ul className="list">{same.map(o => <FindingRow key={o.id} f={o} />)}</ul></section>}</>;
+  {same.length > 0 && <section className="wrap"><Heading title="From the same report" /><ul className="list">{same.map(o => <FindingRow key={o.id} f={o} />)}</ul></section>}</div>;
 }

@@ -3,6 +3,7 @@
 // Anything that needs more explaining belongs on another page, linked from here.
 
 import Link from "next/link";
+import { Fragment } from "react";
 import { ORDER, STATUS } from "@/core/config.ts";
 import { count, groupBy, isRecent, longWaits, ownSignificant, significant, site, yearAgo } from "@/core/data.ts";
 import { addDays, showDate } from "@/core/dates.ts";
@@ -14,24 +15,32 @@ import { FilterPills } from "../filter-bar.tsx";
 import { Bars, Heading, Legend, OwnEvaluations } from "../parts.tsx";
 import { withQuery } from "../query.tsx";
 import { Squares } from "../squares.tsx";
+import { Traces } from "../traces.tsx";
 
 const TOP_DEVELOPERS = 5, NEWS_ITEMS = 5;
 
-/** The question the site answers. */
-const Question = () => <section className="wrap hero"><h1>Evaluations identify risks in AI models. Do developers respond?</h1>
-  <p className="lede">Trace continuously tracks significant risks found in AI models and whether the developer publicly responds.</p></section>;
+const PURPOSE = "Tracking how AI developers respond to risk findings";
 
-/** The answer: one row of squares per type of response. The filters change this section only. Keep the words here to a minimum. */
+/** What Trace is and what it is for. The words ease in one after another and the light drifts slowly: see "Motion" in globals.css. */
+const Purpose = ({ recent }: { recent: Finding[] }) => <section className="hero"><span className="light" aria-hidden="true" /><div className="wrap">
+  <h1>{PURPOSE.split(" ").map((word, i) => <Fragment key={i}>{i > 0 && " "}<span style={{ animationDelay: `${i * 55}ms` }}>{word}</span></Fragment>)}</h1>
+
+  <p className="lede">Trace is a public record of significant risks found in evaluations of AI models. It shows whether each developer responded, what it did and when.</p>
+  <p className="more"><Link href="/findings">View risk findings</Link></p></div>
+  <Traces rows={recent} /></section>;
+<> <br /> <br /> </>
+/** The question the site answers, then the answer: one row of squares per type of response. The filters change this section only. Keep the words here to a minimum. */
 const Answer = withQuery(function Answer({ query }) {
   const { useful, values, rows } = narrow(significant, ["developer", "area", "type"], query);
   const year = significant.filter(isRecent), recent = rows.filter(isRecent), total = recent.length, note = stillEarly(recent);
   return <section className="wrap answer-home"><div className="answer-top">
-    <div><h2>Significant-risk findings, last 12 months</h2>
-      <p className="soft">{showDate(addDays(yearAgo(), 1))} to {showDate(site.as_of)}{total < year.length && ". Grey squares are outside your selection."}</p></div>
+    <div><h2>Do developers respond publicly?</h2>
+      <p className="soft">Significant-risk findings, {showDate(addDays(yearAgo(), 1))} to {showDate(site.as_of)}</p></div>
     <FilterPills any={{ type: "All evaluators" }} rows={significant} {...{ useful, values }} /></div>
     <ul className="answer-rows">{ORDER.map((s, i) => <li key={s} className={`c-${s}`}>
       <Link href={link.findings({ ...values, status: s, published: "recent" })}><b>{count(recent, s)}{i === 0 && total > 0 && <i><span className="sr"> of </span><span aria-hidden="true">/</span>{total}</i>}</b><strong>{STATUS[s].name}</strong></Link>
       <div><Squares rows={year.filter(f => f.status === s)} on={recent} />{s === "none" && note && <p className="soft">{note}</p>}</div></li>)}</ul>
+    {total < year.length && <p className="soft grey-note">Grey squares are outside your selection.</p>}
     <More {...{ rows, values }} /></section>;
 });
 
@@ -68,6 +77,6 @@ function News({ rows }: { rows: Finding[] }) {
 }
 
 export function HomeView() {
-  return <div className="home"><Question /><Answer /><Developers recent={significant.filter(isRecent)} />
+  return <div className="home"><Purpose recent={significant.filter(isRecent)} /><Answer /><Developers recent={significant.filter(isRecent)} />
     <OwnEvaluations rows={ownSignificant.filter(isRecent)} period=" in the last 12 months" /><News rows={significant} /></div>;
 }
