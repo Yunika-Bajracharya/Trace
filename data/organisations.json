@@ -1,0 +1,33 @@
+{
+  "_note": "Every AI developer and evaluator a record may name. Add a new one here first; publishing stops on an unknown name, which catches typos and duplicates. Evaluator types: government, nonprofit, company, university, developer (one from the list below; use the same name).",
+  "developers": ["Alibaba (Qwen)", "Anthropic", "Cohere", "DeepSeek", "Google", "Meta", "Mistral AI", "Moonshot AI (Kimi)", "NVIDIA", "OpenAI", "Thinking Machines", "xAI", "Zhipu (Z.ai)"],
+  "evaluators": {
+    "Amazon": "company",
+    "Apollo Research": "nonprofit",
+    "Center for AI Safety": "nonprofit",
+    "Cisco": "company",
+    "Collective Intelligence Project": "nonprofit",
+    "Dreadnode": "company",
+    "FAR.AI": "nonprofit",
+    "Gray Swan AI": "company",
+    "Holistic AI": "company",
+    "Irregular": "company",
+    "LatticeFlow AI": "company",
+    "MATS": "nonprofit",
+    "METR": "nonprofit",
+    "Palisade Research": "nonprofit",
+    "Princeton CRUX": "university",
+    "Princeton HAL": "university",
+    "RAND": "nonprofit",
+    "RAND Europe": "nonprofit",
+    "Redwood Research": "nonprofit",
+    "Scale AI": "company",
+    "SecureBio": "nonprofit",
+    "Shanghai AI Laboratory": "nonprofit",
+    "Theorem": "company",
+    "Transluce": "nonprofit",
+    "UK AI Security Institute": "government",
+    "University of Pennsylvania": "university",
+    "US CAISI (NIST)": "government"
+  }
+}

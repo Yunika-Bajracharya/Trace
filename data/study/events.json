@@ -1,0 +1,317 @@
+{
+  "_note": "Dated steps added to a finding's history, on top of the publication and company response in the study dataset. Add a new object here whenever something happens. date may be YYYY-MM-DD, YYYY-MM, YYYY or null when the source gives no date. kind: policy, company, verification.",
+  "events": [
+    {
+      "findings": [
+        "UKAISI-2026-08-AUT1",
+        "UKAISI-2026-08-ALI2",
+        "UKAISI-2026-08-ALI1",
+        "OPENAI-2026-08-CYB1"
+      ],
+      "date": "2026-08-04",
+      "kind": "policy",
+      "who": "UK National Cyber Security Centre",
+      "text": "Issued a statement calling the incidents a serious reminder of AI risks and asking for strong safeguards and real-time oversight.",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-in-response-to-recent-incidents-resulting-from-frontier-ai-evaluations"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-08-ALI1"
+      ],
+      "date": "2026-08-20",
+      "kind": "policy",
+      "who": "UK National Cyber Security Centre",
+      "text": "Published interim guidance on managing the cyber risk of AI agents.",
+      "url": "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai"
+    },
+    {
+      "findings": [
+        "USCAISI-2026-06-CYB2"
+      ],
+      "date": "2026-06-12",
+      "kind": "policy",
+      "binding": true,
+      "who": "US Department of Commerce",
+      "text": "Ordered restrictions on foreign nationals' access to Fable 5 and Mythos 5, according to Anthropic. The order itself was not published. Anthropic suspended access to both models.",
+      "url": "https://www.anthropic.com/news/redeploying-fable-5"
+    },
+    {
+      "findings": [
+        "USCAISI-2026-06-CYB2"
+      ],
+      "date": "2026-06-26",
+      "kind": "developer",
+      "who": "Anthropic",
+      "text": "Restored Mythos 5 for a limited set of US organisations after government approval.",
+      "url": "https://www.anthropic.com/news/redeploying-fable-5"
+    },
+    {
+      "findings": [
+        "USCAISI-2026-06-CYB2"
+      ],
+      "date": "2026-06-30",
+      "kind": "verification",
+      "who": "US CAISI, as reported by Anthropic",
+      "text": "Anthropic said US CAISI tested the original and revised safeguards and judged them strong. The study found no publication of that test by CAISI.",
+      "url": "https://www.anthropic.com/news/redeploying-fable-5"
+    },
+    {
+      "findings": [
+        "USCAISI-2026-06-CYB2"
+      ],
+      "date": "2026-07-01",
+      "kind": "developer",
+      "who": "Anthropic",
+      "text": "Made Fable 5 available again worldwide, a day after the export controls were lifted.",
+      "url": "https://www.anthropic.com/news/redeploying-fable-5"
+    },
+    {
+      "findings": [
+        "METR-2026-06-ALI1"
+      ],
+      "date": "2026-07-21",
+      "kind": "policy",
+      "who": "UK AI Security Institute",
+      "text": "Discussed the finding in a post on cheating in model evaluations and recommended training models not to cheat.",
+      "url": "https://aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-06-JAI2"
+      ],
+      "date": "2026-06-16",
+      "kind": "policy",
+      "who": "UK House of Lords",
+      "text": "Peers raised the bypassed safeguards during a question on AI and national security.",
+      "url": "https://hansard.parliament.uk/Lords/2026-06-16/debates/8DB2F2D7-B6BD-4418-89B1-DECF1E4C6F0F/ArtificialIntelligenceNationalSecurityImplications"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-05-CYB2"
+      ],
+      "date": "2026-06-12",
+      "kind": "policy",
+      "who": "UK Government (DSIT and NCSC)",
+      "text": "Cited the institute's evaluations of Claude Mythos and GPT-5.5 in a case study on government cyber defence.",
+      "url": "https://www.gov.uk/government/case-studies/when-ai-leaves-the-lab-testing-frontier-models-in-government-cyber-defence"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-05-CYB2"
+      ],
+      "date": "2026-07-14",
+      "kind": "policy",
+      "who": "UK House of Lords",
+      "text": "The results were cited in debate on the Cyber Security and Resilience Bill.",
+      "url": null
+    },
+    {
+      "findings": [
+        "UKAISI-2026-04-JAI1"
+      ],
+      "date": "2026-04-30",
+      "kind": "verification",
+      "failed": true,
+      "who": "UK AI Security Institute",
+      "text": "Said a configuration issue stopped it from verifying that OpenAI's final safeguards worked.",
+      "url": "https://www.aisi.gov.uk/blog/our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-04-JAI1"
+      ],
+      "date": "2026-05-12",
+      "kind": "policy",
+      "who": "UK Government (DSIT)",
+      "text": "Linked to the report in a press release on strengthening cyber defences.",
+      "url": "https://www.gov.uk/government/news/government-steps-up-action-to-strengthen-cyber-defences-as-uk-cyber-industry-continues-to-grow"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-04-JAI1",
+        "UKAISI-2026-04-CYB11"
+      ],
+      "date": "2026-06-12",
+      "kind": "policy",
+      "who": "UK Government (DSIT and NCSC)",
+      "text": "Referred to the GPT-5.5 evaluation in a case study on government cyber defence.",
+      "url": "https://www.gov.uk/government/case-studies/when-ai-leaves-the-lab-testing-frontier-models-in-government-cyber-defence"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-04-JAI1",
+        "UKAISI-2026-04-CYB11"
+      ],
+      "date": "2026-07-07",
+      "kind": "policy",
+      "who": "Bank of England",
+      "text": "Cited the evaluation in its July 2026 Financial Stability Report. No recommendation or direction followed.",
+      "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026"
+    },
+    {
+      "findings": [
+        "UKAISI-2026-04-CYB1"
+      ],
+      "date": "2026-04-15",
+      "kind": "policy",
+      "who": "UK Government",
+      "text": "Cited the evaluation in an open letter to business leaders and launched a Cyber Resilience Pledge.",
+      "url": "https://www.gov.uk/government/publications/ai-cyber-threats-open-letter-to-business-leaders/ai-cyber-threats-open-letter-to-business-leaders-html"
+    },
+    {
+      "findings": [
+        "PALISADE-2025-07-ALI1"
+      ],
+      "date": "2026-05-21",
+      "kind": "policy",
+      "who": "UK Parliament, National Resilience Committee",
+      "text": "Published written evidence from ControlAI that cites this result.",
+      "url": "https://committees.parliament.uk/writtenevidence/165764/html/"
+    },
+    {
+      "findings": [
+        "METR-2025-06-ALI3",
+        "METR-2025-06-ALI2",
+        "METR-2025-06-ALI1"
+      ],
+      "date": null,
+      "kind": "policy",
+      "who": "UK AI Security Institute",
+      "text": "Cited the evidence in the Alignment Project's funded research priorities.",
+      "url": "https://alignmentproject.aisi.gov.uk/research-area/evaluation-and-guarantees-in-reinforcement-learning"
+    },
+    {
+      "findings": [
+        "SECUREBIO-2025-04-BIO1"
+      ],
+      "date": "2025-12-17",
+      "kind": "policy",
+      "who": "US House Energy and Commerce subcommittee",
+      "text": "Published written testimony that names the test and its result.",
+      "url": "https://www.congress.gov/119/meeting/house/118773/witnesses/HHRG-119-IF02-Wstate-PannuJ-20251217.pdf"
+    },
+    {
+      "findings": [
+        "PALISADE-2025-02-ALI1-s2",
+        "PALISADE-2025-02-ALI1"
+      ],
+      "date": "2025-05-27",
+      "kind": "policy",
+      "who": "California State Assembly",
+      "text": "The study was cited in Yoshua Bengio's slides for an informational hearing.",
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-05/bengio_california-hearing-27may2025.pdf#page=8"
+    },
+    {
+      "findings": [
+        "ROBUSTINT-2025-01-JAI1"
+      ],
+      "date": "2025",
+      "kind": "policy",
+      "who": "US House Select Committee on the CCP",
+      "text": "Cited the report in its investigation “DeepSeek Unmasked”.",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-Y4_2_W17-PURL-gpo244515/pdf/GOVPUB-Y4_2_W17-PURL-gpo244515.pdf"
+    },
+    {
+      "findings": [
+        "JOINT-2025-01-JAI1"
+      ],
+      "date": "2026-01-08",
+      "kind": "policy",
+      "who": "US CAISI (NIST)",
+      "text": "Cited the report as the research basis for a public request for information on AI agent security.",
+      "url": "https://www.federalregister.gov/documents/2026/01/08/2026-00206/request-for-information-regarding-security-considerations-for-artificial-intelligence-agents"
+    },
+    {
+      "findings": [
+        "REDWOOD-2024-12b-ALI3",
+        "REDWOOD-2024-12b-ALI2",
+        "REDWOOD-2024-12b-ALI1"
+      ],
+      "date": null,
+      "kind": "policy",
+      "who": "UK AI Security Institute",
+      "text": "Made this behaviour a research priority in its Alignment Project, citing the study.",
+      "url": "https://alignmentproject.aisi.gov.uk/research-area/evaluation-and-guarantees-in-reinforcement-learning"
+    },
+    {
+      "findings": [
+        "APOLLO-2024-12-ALI1-s4",
+        "APOLLO-2024-12-ALI1-s3",
+        "APOLLO-2024-12-ALI1-s2",
+        "APOLLO-2024-12-ALI1"
+      ],
+      "date": "2025-06-05",
+      "kind": "policy",
+      "who": "US House Oversight Committee",
+      "text": "Entered the report into a hearing record.",
+      "url": "https://www.congress.gov/event/119th-congress/house-event/118339"
+    },
+    {
+      "findings": [
+        "JOINT-2024-11-JAI1",
+        "JOINT-2024-11-BIO2"
+      ],
+      "date": "2024-11-21",
+      "kind": "policy",
+      "who": "UK House of Lords",
+      "text": "A minister described the report as an important step, and declined to make safety testing mandatory.",
+      "url": "https://hansard.parliament.uk/Lords/2024-11-21/debates/600E1622-A12A-4E0B-8EC1-63BFBD4B0DA1/details"
+    },
+    {
+      "findings": [
+        "UKAISI-2024-10-JAI6",
+        "UKAISI-2024-10-JAI5",
+        "UKAISI-2024-10-JAI3",
+        "UKAISI-2024-10-JAI2",
+        "UKAISI-2024-10-JAI1"
+      ],
+      "date": "2025-03",
+      "kind": "policy",
+      "who": "US NIST",
+      "text": "Cited the AgentHarm study in its voluntary guide to attacks on AI systems.",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    },
+    {
+      "findings": [
+        "SHANGHAIAILAB-2024-02-GOV4"
+      ],
+      "date": "2026-07-29",
+      "kind": "policy",
+      "who": "GovTech Singapore",
+      "text": "Listed the benchmark in its Responsible AI Playbook, without discussing this result.",
+      "url": "https://playbooks.aip.gov.sg/responsibleai/evaluating-ai-systems/safety/"
+    },
+    {
+      "findings": [
+        "APOLLO-2023-11-ALI1"
+      ],
+      "date": "2025-12-10",
+      "kind": "policy",
+      "who": "UK House of Commons",
+      "text": "An MP cited Apollo Research's work in a debate on AI safety.",
+      "url": "https://hansard.parliament.uk/Commons/2025-12-10/debates/9F01B4B9-12CB-42E2-84E2-A65F7D30BFAF/AISafety"
+    },
+    {
+      "findings": [
+        "CAIS-2023-07-JAI3",
+        "CAIS-2023-07-JAI2",
+        "CAIS-2023-07-JAI1"
+      ],
+      "date": "2025-03",
+      "kind": "policy",
+      "who": "US NIST",
+      "text": "Included the attack method in its voluntary guide to attacks on AI systems.",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    },
+    {
+      "findings": [
+        "METR-2023-03-ALI1"
+      ],
+      "date": null,
+      "kind": "policy",
+      "who": "US House Science Committee",
+      "text": "Testimony entered into a hearing record cited the episode.",
+      "url": "https://www.congress.gov/118/chrg/CHRG-118hhrg52499/CHRG-118hhrg52499.pdf"
+    }
+  ]
+}
