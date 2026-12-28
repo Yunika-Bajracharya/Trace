@@ -1,0 +1,70 @@
+{
+ "reports": 29,
+ "tier": {
+  "A": 28,
+  "B": 1
+ },
+ "severity": {
+  "C1": 21,
+  "C2": 8
+ },
+ "action_level": {
+  "Substantive": 21,
+  "Partial": 4,
+  "Acknowledged": 4
+ },
+ "contained": {
+  "not_stated": 23,
+  "done": 6
+ },
+ "fix": {
+  "done": 23,
+  "planned": 2,
+  "not_stated": 4
+ },
+ "tested": {
+  "not_stated": 27,
+  "lab": 2
+ },
+ "found_by": {
+  "review": 9,
+  "monitor": 11,
+  "person": 6,
+  "not_stated": 3
+ },
+ "reached_outside": {
+  "yes": 13,
+  "not_stated": 9,
+  "no": 7
+ },
+ "rule_severity": {
+  "True": 18,
+  "False": 11
+ },
+ "rule_external_impact": {
+  "True": 15,
+  "False": 14
+ },
+ "rule_setting": {
+  "True": 29
+ },
+ "rule_model": {
+  "True": 29
+ },
+ "discovery_date_missing": 7,
+ "shared_fix_wording": 7,
+ "missing_any_own_rule": 24,
+ "lag_n": 21,
+ "lag_median": 76,
+ "lag_min": 1,
+ "lag_max": 189,
+ "lag_median_found_before_framework": 106,
+ "lag_found_after_framework": [
+  1,
+  5,
+  17,
+  22,
+  32,
+  35
+ ]
+}

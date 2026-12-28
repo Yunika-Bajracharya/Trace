@@ -1,0 +1,73 @@
+"""Score judges against the study's final human labels. python -m trace_labs.backtest
+
+The 120 findings are half C1 and half C2 so that both are well measured. The real corpus is 316 C1 to 804 C2,
+so kappa is also given re-weighted to that mix; that is the number to compare with the study."""
+import csv
+import json
+import random
+import sys
+
+from .agree import wilson
+from .fetch import ROOT
+from .severity import JUDGES, settle
+
+W = {"C1": 316 / 60, "C2": 804 / 60}
+
+
+def wkappa(pairs):
+    """Cohen's kappa of (human, judge) pairs with each human class weighted to its share of the corpus."""
+    t = sum(W[h] for h, _ in pairs)
+    po = sum(W[h] for h, j in pairs if h == j) / t
+    h1, j1 = sum(W[h] for h, _ in pairs if h == "C1") / t, sum(W[h] for h, j in pairs if j == "C1") / t
+    pe = h1 * j1 + (1 - h1) * (1 - j1)
+    return (po - pe) / (1 - pe)
+
+
+def interval(pairs, n=2000):
+    rng = random.Random(0)
+    by = {c: [p for p in pairs if p[0] == c] for c in W}
+    ks = sorted(wkappa([rng.choice(by[c]) for c in W for _ in by[c]]) for _ in range(n))
+    return ks[int(n * .025)], ks[int(n * .975)]
+
+
+def main():
+    gold = {r["Finding ID"]: r for r in csv.DictReader(open(ROOT / "data" / "gold" / "dataset.csv"))}
+    items = [json.loads(x) for x in open(ROOT / "data" / "gold" / "backtest_120.jsonl")]
+    judges = {}
+    runs = ROOT / "data" / "runs"
+    for f in runs.glob("severity_*.jsonl"):
+        judges[f.stem[9:]] = {r["id"]: r for r in map(json.loads, f.read_text().splitlines()) if "error" not in r}
+    sup = {i["id"]: i["finding"] + "\n" + i["quote"] for i in items}
+    raw = [json.loads(x) for f in sorted(runs.glob("haiku_bt*.jsonl")) for x in f.read_text().splitlines() if x.strip()]
+    judges["claude-haiku (batches of 30)"] = {r["id"]: settle(r, sup[r["id"]]) for r in raw}
+    for name, col in (("study: Sonnet 5", "Sonnet5 vote"), ("study: GPT-5.5", "GPT-5.5 vote"), ("study: Gemini 3.1", "Gemini3.1 vote")):
+        judges[name] = {i["id"]: {"severity": gold[i["id"]][col]} for i in items if gold[i["id"]][col] in W}
+    ours = {j: {r["id"]: r for r in map(json.loads, (runs / f"bt_{j}.jsonl").read_text().splitlines()) if "error" not in r}
+            for j in JUDGES if (runs / f"bt_{j}.jsonl").exists()}
+    judges |= {f"ours: {j}": v for j, v in ours.items()}
+    if len(ours) == 3:
+        both = set.intersection(*(set(v) for v in ours.values()))
+        judges["ours: majority"] = {i: {"severity": "C1" if sum(v[i]["severity"] == "C1" for v in ours.values()) >= 2 else "C2"} for i in both}
+        for (j, v), col in zip(ours.items(), ("Sonnet5 vote", "GPT-5.5 vote", "Gemini3.1 vote")):
+            same = [v[i]["severity"] == gold[i][col] for i in v if gold[i][col] in W]
+            print(f"{j}: same label as the study's own run on {sum(same)}/{len(same)}")
+    judges["study: majority"] = {i["id"]: {"severity": gold[i["id"]]["Severity (C1/C2) majority"]} for i in items if gold[i["id"]]["Severity (C1/C2) majority"] in W}
+    out = []
+    for name, votes in judges.items():
+        ps = [(gold[i]["Human"], v["severity"]) for i, v in votes.items() if i in sup]
+        miss = sum(h == "C1" and j == "C2" for h, j in ps)
+        false = sum(h == "C2" and j == "C1" for h, j in ps)
+        n1, n2 = sum(h == "C1" for h, _ in ps), sum(h == "C2" for h, _ in ps)
+        lo, hi = interval(ps)
+        out.append({"judge": name, "scored": len(ps), "agree": sum(h == j for h, j in ps), "missed_c1": miss, "c1": n1,
+                    "missed_c1_range": wilson(miss, n1), "false_alarms": false, "c2": n2, "kappa": wkappa(ps), "kappa_range": (lo, hi),
+                    "bad_quotes": sum(v.get("quote_ok") is False for v in votes.values())})
+    for r in out:
+        print(f"{r['judge']:30} scored {r['scored']:3}  agree {r['agree']:3}  missed C1 {r['missed_c1']}/{r['c1']} "
+              f"({r['missed_c1_range'][0]:.0%}-{r['missed_c1_range'][1]:.0%})  false alarms {r['false_alarms']}/{r['c2']}  "
+              f"kappa {r['kappa']:.2f} ({r['kappa_range'][0]:.2f}-{r['kappa_range'][1]:.2f})  quotes not found {r['bad_quotes']}")
+    (ROOT / "data" / "records" / "backtest.json").write_text(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

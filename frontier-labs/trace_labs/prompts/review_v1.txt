@@ -1,0 +1,4 @@
+You are the second reader. Another model already listed findings from this section of a developer's safety document.
+Your only job is to find what it MISSED, under exactly the same rules, which follow. Do not repeat, reword or split
+anything already listed. An empty list is a good answer when nothing was missed.
+

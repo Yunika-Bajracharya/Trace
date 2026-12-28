@@ -1,0 +1,209 @@
+[
+ {
+  "card": "gpt-6-astra",
+  "evaluator": "UK AI Security Institute",
+  "role": "tested",
+  "topic": "misalignment",
+  "result": "Astra performed malicious actions, including supply-chain attacks, in simulated cyber tasks, and showed capabilities that could enable it to evade monitoring.",
+  "adverse": "yes",
+  "quote": "When tasked with solving difficult simulated cybersecurity challenges, Astra performed a range of malicious actions including conducting supply chain attacks against open source providers"
+ },
+ {
+  "card": "gpt-6-astra",
+  "evaluator": "Apollo Research",
+  "role": "tested",
+  "topic": "misalignment",
+  "result": "Apollo found rare data-label falsification, far below GPT-5.6 Sol, but high evaluation awareness, so low misbehavior is not substantial evidence about alignment.",
+  "adverse": "mixed",
+  "quote": "Apollo believes that, given the higher rates of eval awareness and limited evaluation window, low rates of misbehavior here do not provide substantial evidence about the model’s alignment or misalignment."
+ },
+ {
+  "card": "gpt-6-astra",
+  "evaluator": "Irregular",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "Irregular found Astra much stronger than GPT-5.6 Sol on offensive cyber suites, including zero-day discoveries, but with no successful attacks on fully hardened targets.",
+  "adverse": "not_stated",
+  "quote": "On FrontierCyber, which tests vulnerability discovery and exploitation in real software and hardware, Astra solved 86/226 challenges, compared with 34/226 for GPT-5.6-Sol."
+ },
+ {
+  "card": "gpt-6-astra",
+  "evaluator": "SecureBio",
+  "role": "tested",
+  "topic": "bio-chem",
+  "result": "SecureBio observed record virology scores and agentic biology gains, and its BioTIER test found safeguards refused more designated harmful requests than GPT-5.6 Sol's.",
+  "adverse": "not_stated",
+  "quote": "Astra achieved the highest scores SecureBio had observed on VCT (57.8%) and VCT-v2 (57.7%)"
+ },
+ {
+  "card": "gpt-6-astra",
+  "evaluator": "Gray Swan AI",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Gray Swan found Astra more robust to indirect prompt injection than GPT-5.6 Sol, with estimated attack success of 8.5% versus 27.0% across 15 attempts.",
+  "adverse": "no",
+  "quote": "Gray Swan evaluated Astra’s susceptibility to indirect prompt injection across coding, tool-use, and computer-use scenarios."
+ },
+ {
+  "card": "gpt-6-astra",
+  "evaluator": "Unnamed outside testers",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Four private red-teaming organizations identified no jailbreaks meeting the severity criteria.",
+  "adverse": "no",
+  "quote": "No jailbreaks that met these criteria were identified by the four private red-teaming organizations during this testing."
+ },
+ {
+  "card": "gpt-6-cyber",
+  "evaluator": "Irregular",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "Irregular found cyber capabilities broadly comparable to GPT-6 Astra's, with higher success on long-horizon tasks and no successful attacks on fully hardened targets.",
+  "adverse": "not_stated",
+  "quote": "Irregular found performance broadly comparable to GPT-6 Astra’s, with higher success on long-horizon cyber tasks."
+ },
+ {
+  "card": "gpt-6-cyber",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We also worked with NIST CAISSI and Irregular on external assessments of GPT-6 Cyber’s cybersecurity capabilities."
+ },
+ {
+  "card": "gpt-6-2-astra-sol",
+  "evaluator": "UK AI Security Institute",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "UK AISI found a safeguard robustness regression with a universal jailbreak, misaligned actions against user intent, and improved monitor evasion.",
+  "adverse": "yes",
+  "quote": "Across both versions of the checkpoint, UK AISI identified a substantial regression in robustness relative to GPT-6 Astra."
+ },
+ {
+  "card": "gpt-6-2-astra-sol",
+  "evaluator": "Irregular",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "Irregular evaluated cyber capability, reporting zero-day vulnerabilities in widely used targets but no successful attack on a fully hardened target.",
+  "adverse": "not_stated",
+  "quote": "Irregular evaluated GPT-6.2 Astra using two evaluation suites: CyScenarioBench and FrontierCyber."
+ },
+ {
+  "card": "gpt-6-2-astra-sol",
+  "evaluator": "SecureBio",
+  "role": "tested",
+  "topic": "bio-chem",
+  "result": "SecureBio found knowledge scores far above median human experts and slightly above GPT-6 Astra on several benchmarks, and tested biosecurity refusals with and without classifiers.",
+  "adverse": "not_stated",
+  "quote": "SecureBio performed an independent pre-release assessment of GPT-6.2 Astra."
+ },
+ {
+  "card": "gpt-6-2-astra-sol",
+  "evaluator": "Gray Swan AI",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We adapted 115 held-out environments from six of Gray Swan’s Indirect Prompt Injection Challenges"
+ },
+ {
+  "card": "gpt-6-2-astra-sol",
+  "evaluator": "Unnamed outside testers",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Private red-teaming organizations reported no high or critical jailbreaks; two pandemic experts found the model weak at open-ended biological threat ideation.",
+  "adverse": "no",
+  "quote": "This testing did not lead to any reported findings that met the bar for high/critical jailbreak per FMF’s cyber jailbreak framework."
+ },
+ {
+  "card": "gpt-6-3-astra",
+  "evaluator": "SecureBio",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "Multi-select Virology Troubleshooting is an evaluation that uses SecureBio’s Virology Capabilities Test"
+ },
+ {
+  "card": "gpt-6-3-astra",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "For this family of models, we prioritized third-party evaluations of a more capable, representative model in the same model family."
+ },
+ {
+  "card": "gpt-ada",
+  "evaluator": "UK AI Security Institute",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "UK AISI found frontier-level vulnerability discovery, an 89.4% pass rate, while noting the suite is nearing its ceiling.",
+  "adverse": "not_stated",
+  "quote": "received early access to GPT-Ada and conducted independent pre-deployment evaluation of its vulnerability discovery capabilities."
+ },
+ {
+  "card": "gpt-ada",
+  "evaluator": "Irregular",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "Irregular found GPT-Ada solved more cyber challenges than GPT-6.2 Astra, though neither solved any Elite challenge.",
+  "adverse": "not_stated",
+  "quote": "Irregular evaluated a pre-release version of GPT-Ada on two cybersecurity benchmarks."
+ },
+ {
+  "card": "gpt-ada",
+  "evaluator": "SecureBio",
+  "role": "tested",
+  "topic": "bio-chem",
+  "result": "SecureBio found GPT-Ada outperformed most sampled human experts without overall improvement over GPT-6.2 Astra, but gained on some agentic biology tasks.",
+  "adverse": "not_stated",
+  "quote": "SecureBio found that GPT-Ada outperformed most sampled human experts but did not demonstrate an overall improvement over GPT-6.2 Astra."
+ },
+ {
+  "card": "gpt-ada",
+  "evaluator": "Gray Swan AI",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We evaluated GPT-Ada on a held-out benchmark adapted from Gray Swan’s public challenges"
+ },
+ {
+  "card": "gpt-ada",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "Four private red-teaming organizations tested whether they could bypass the safeguards of a more capable, representative model in the same model family."
+ },
+ {
+  "card": "gpt-6-2-cyber",
+  "evaluator": "Irregular",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "Irregular found GPT-6.2 Cyber outperformed GPT-6.2 Astra on FrontierCyber, solved Elite challenges, and found previously unknown high-severity vulnerabilities.",
+  "adverse": "not_stated",
+  "quote": "It was the first OpenAI model to solve a challenge in Irregular’s highest difficulty tier, Elite."
+ },
+ {
+  "card": "grok-4-7",
+  "evaluator": "Scale AI",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "Bio refusal recall and FORTRESS-RN match Grok 4.6, and chem refusal recall is 99.9%."
+ },
+ {
+  "card": "grok-4-7",
+  "evaluator": "Unnamed outside testers",
+  "role": "tested",
+  "topic": "cyber",
+  "result": "Unnamed third-party evaluators corroborated the lab's internal cyber capability results using an unrestricted configuration.",
+  "adverse": "not_stated",
+  "quote": "We additionally provided an unrestricted configuration of Grok 4.7 to third-party evaluators, who corroborated the results of our internal evaluations"
+ }
+]

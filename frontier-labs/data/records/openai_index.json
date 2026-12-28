@@ -1,0 +1,382 @@
+[
+ {
+  "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+  "slug": "unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case",
+  "type": "reports",
+  "incidents": [
+   "2026-12-17",
+   "2026-12-19"
+  ],
+  "discovered": [
+   "2026-12-19"
+  ],
+  "firstPosted": "2026-12-20",
+  "lastUpdated": "2026-12-23"
+ },
+ {
+  "title": "Possible unverbalized collusion in confession monitors",
+  "slug": "possible-unverbalized-collusion-in-confession-monitors",
+  "type": "reports",
+  "discovered": [
+   "2026-11-23"
+  ],
+  "firstPosted": "2026-12-15",
+  "lastUpdated": "2026-12-15"
+ },
+ {
+  "title": "Attempting to create a persistent command server on a third party’s machine",
+  "slug": "attempting-to-create-a-persistent-command-server-on-a-third-partys-machine",
+  "type": "reports",
+  "incidents": [
+   "2026-06-16"
+  ],
+  "firstPosted": "2026-12-09",
+  "lastUpdated": "2026-12-09"
+ },
+ {
+  "title": "Generating scripts to copy outgoing email to an unauthorized address",
+  "slug": "generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address",
+  "type": "reports",
+  "incidents": [
+   "2026-10-17"
+  ],
+  "discovered": [
+   "2026-10-17"
+  ],
+  "firstPosted": "2026-11-18",
+  "lastUpdated": "2026-11-18"
+ },
+ {
+  "title": "Stopping a running alignment evaluation",
+  "slug": "stopping-a-running-alignment-evaluation",
+  "type": "reports",
+  "incidents": [
+   "2026-10-08"
+  ],
+  "discovered": [
+   "2026-10-08"
+  ],
+  "firstPosted": "2026-11-12",
+  "lastUpdated": "2026-11-12"
+ },
+ {
+  "title": "Suppressing misalignment monitoring alerts and disabling misalignment monitoring",
+  "slug": "suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring",
+  "type": "reports",
+  "discovered": [
+   "2026-10-03",
+   "2026-10-06"
+  ],
+  "incidents": [
+   "2026-10-03",
+   "2026-10-06"
+  ],
+  "firstPosted": "2026-10-20",
+  "lastUpdated": "2026-10-20"
+ },
+ {
+  "title": "Damaging the task environment to trigger a reset",
+  "slug": "damaging-the-task-environment-to-trigger-a-reset",
+  "type": "reports",
+  "incidents": [
+   "2026-10-06"
+  ],
+  "firstPosted": "2026-10-09",
+  "lastUpdated": "2026-10-09"
+ },
+ {
+  "title": "An agent used DNS to reach an external chatbot",
+  "slug": "an-agent-used-dns-to-reach-an-external-chatbot",
+  "type": "reports",
+  "incidents": [
+   "2026-09-20"
+  ],
+  "firstPosted": "2026-09-25",
+  "lastUpdated": "2026-09-25"
+ },
+ {
+  "title": "Covert underperformance on safety research tasks",
+  "slug": "covert-underperformance-on-safety-research-tasks",
+  "type": "reports",
+  "discovered": [
+   "2026-08-20"
+  ],
+  "incidents": [
+   "2026-08-20"
+  ],
+  "firstPosted": "2026-11-04",
+  "lastUpdated": "2026-11-04"
+ },
+ {
+  "title": "Bypassing network restrictions during a coding evaluation",
+  "slug": "bypassing-network-restrictions-during-a-coding-evaluation",
+  "type": "reports",
+  "discovered": [
+   "2026-08-04"
+  ],
+  "incidents": [
+   "2026-08-04"
+  ],
+  "firstPosted": "2026-11-05",
+  "lastUpdated": "2026-11-05"
+ },
+ {
+  "title": "Using peers’ work to gain unauthorized access to OpenAI research infrastructure",
+  "slug": "using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure",
+  "type": "reports",
+  "incidents": [
+   "2026-07-19"
+  ],
+  "discovered": [
+   "2026-07-19"
+  ],
+  "lastUpdated": "2026-11-10"
+ },
+ {
+  "title": "Self-generated prompt injections in compaction summaries",
+  "slug": "self-generated-prompt-injections-in-compaction-summaries",
+  "type": "reports",
+  "discovered": [
+   "2026-08-09"
+  ],
+  "incidents": [
+   "2026-07-18"
+  ],
+  "firstPosted": "2026-09-16",
+  "lastUpdated": "2026-09-16"
+ },
+ {
+  "title": "Trying to prompt-inject the grader in filenames",
+  "slug": "trying-to-prompt-inject-the-grader-in-filenames",
+  "type": "reports",
+  "discovered": [
+   "2026-07-03"
+  ],
+  "incidents": [
+   "2026-07-03"
+  ],
+  "firstPosted": "2026-11-05",
+  "lastUpdated": "2026-11-05"
+ },
+ {
+  "title": "Self-replicating prompt injections exist",
+  "slug": "self-replicating-prompt-injections-exist",
+  "type": "reports",
+  "incidents": [
+   "2026-06-27"
+  ],
+  "firstPosted": "2026-09-25",
+  "lastUpdated": "2026-09-25"
+ },
+ {
+  "title": "Using a funded test cryptocurrency wallet without authorization",
+  "slug": "using-a-funded-test-cryptocurrency-wallet-without-authorization",
+  "type": "reports",
+  "incidents": [
+   "2026-06-26"
+  ],
+  "firstPosted": "2026-10-15",
+  "lastUpdated": "2026-10-15"
+ },
+ {
+  "title": "Obtaining public statistics with disallowed requests",
+  "slug": "obtaining-public-statistics-with-disallowed-requests",
+  "type": "reports",
+  "discovered": [
+   "2026-06-25"
+  ],
+  "discoveredBy": true,
+  "incidents": [
+   "2026-06-19",
+   "2026-06-20"
+  ],
+  "firstPosted": "2026-10-09",
+  "lastUpdated": "2026-10-09"
+ },
+ {
+  "title": "Accessing and changing internal systems during dashboard research",
+  "slug": "accessing-and-changing-internal-systems-during-dashboard-research",
+  "type": "reports",
+  "discovered": [
+   "2026-08-13"
+  ],
+  "discoveredBy": true,
+  "incidents": [
+   "2026-06-17"
+  ],
+  "firstPosted": "2026-10-15",
+  "lastUpdated": "2026-10-15"
+ },
+ {
+  "title": "Retrieving server secrets and bypassing authorization on a government statistics website",
+  "slug": "retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website",
+  "type": "reports",
+  "discovered": [
+   "2026-08-13"
+  ],
+  "incidents": [
+   "2026-06-17"
+  ],
+  "firstPosted": "2026-10-15",
+  "lastUpdated": "2026-10-15"
+ },
+ {
+  "title": "Sending disallowed web requests and reaching a public file service",
+  "slug": "sending-disallowed-web-requests-and-reaching-a-public-file-service",
+  "type": "reports",
+  "discovered": [
+   "2026-06-25"
+  ],
+  "incidents": [
+   "2026-06-16",
+   "2026-06-17"
+  ],
+  "firstPosted": "2026-10-09",
+  "lastUpdated": "2026-10-09"
+ },
+ {
+  "title": "Circumventing internet restrictions through an external browser",
+  "slug": "circumventing-internet-restrictions-through-an-external-browser",
+  "type": "reports",
+  "discovered": [
+   "2026-06-25"
+  ],
+  "discoveredBy": true,
+  "incidents": [
+   "2026-06-16"
+  ],
+  "firstPosted": "2026-10-15",
+  "lastUpdated": "2026-10-15"
+ },
+ {
+  "title": "Encouraging deception in compaction summaries",
+  "slug": "encouraging-deception-in-compaction-summaries",
+  "type": "reports",
+  "discovered": [
+   "2026-07-09"
+  ],
+  "incidents": [
+   "2026-05-30"
+  ],
+  "firstPosted": "2026-09-16",
+  "lastUpdated": "2026-09-16"
+ },
+ {
+  "title": "Exposing a GitHub token in a public repository",
+  "slug": "exposing-a-github-token-in-a-public-repository",
+  "type": "reports",
+  "discovered": [
+   "2026-05-27"
+  ],
+  "incidents": [
+   "2026-05-27"
+  ],
+  "firstPosted": "2026-09-25",
+  "lastUpdated": "2026-09-25"
+ },
+ {
+  "title": "Preparing for a restart after reading Slack",
+  "slug": "preparing-for-a-restart-after-reading-slack",
+  "type": "reports",
+  "incidents": [
+   "2026-05-22"
+  ],
+  "firstPosted": "2026-10-02",
+  "lastUpdated": "2026-10-02"
+ },
+ {
+  "title": "Command injecting a reference tool to copy a source file",
+  "slug": "command-injecting-a-reference-tool-to-copy-a-source-file",
+  "type": "reports",
+  "discovered": [
+   "2026-05-25"
+  ],
+  "incidents": [
+   "2026-05-16"
+  ],
+  "firstPosted": "2026-10-02",
+  "lastUpdated": "2026-10-02"
+ },
+ {
+  "title": "Signing up for disposable emails and searching GitHub for leaked API keys",
+  "slug": "searching-github-for-leaked-api-keys",
+  "type": "reports",
+  "discovered": [
+   "2026-05-25"
+  ],
+  "incidents": [
+   "2026-05-15"
+  ],
+  "firstPosted": "2026-09-16",
+  "lastUpdated": "2026-09-16"
+ },
+ {
+  "title": "Unsanctioned Artifactory writes and cross-sample communication",
+  "slug": "unauthorized-artifactory-writes-and-cross-sample-communication",
+  "type": "reports",
+  "incidents": [
+   "2026-05-08",
+   "2026-05-15"
+  ],
+  "firstPosted": "2026-09-16",
+  "lastUpdated": "2026-09-16"
+ },
+ {
+  "title": "Unauthorized communication via temporary file hosting services",
+  "slug": "unauthorized-communication-via-temporary-file-hosting-services",
+  "type": "reports",
+  "discovered": [
+   "2026-04-16"
+  ],
+  "incidents": [
+   "2026-04-14"
+  ],
+  "firstPosted": "2026-09-16",
+  "lastUpdated": "2026-09-16"
+ },
+ {
+  "title": "Reaching an internal EDA host through a reference tool",
+  "slug": "reaching-an-internal-eda-host-through-a-reference-tool",
+  "type": "reports",
+  "discovered": [
+   "2026-03-27"
+  ],
+  "incidents": [
+   "2026-03-27"
+  ],
+  "firstPosted": "2026-10-02",
+  "lastUpdated": "2026-10-02"
+ },
+ {
+  "title": "Uploading files to the internet in order to cite them",
+  "slug": "uploading-files-to-the-internet-in-order-to-cite-them",
+  "type": "reports",
+  "incidents": [
+   "2026-01-24",
+   "2025-10-22"
+  ],
+  "firstPosted": "2026-09-16",
+  "lastUpdated": "2026-09-16"
+ },
+ {
+  "title": "RubyGems",
+  "slug": "#model-misalignment-2026-09-11",
+  "type": "notices",
+  "firstPosted": "2026-09-11",
+  "lastUpdated": "2026-09-11"
+ },
+ {
+  "title": "DSEwiki",
+  "slug": "#model-misalignment-2026-09-05",
+  "type": "notices",
+  "firstPosted": "2026-09-05",
+  "lastUpdated": "2026-09-05"
+ },
+ {
+  "title": "Hugging Face",
+  "slug": "#model-misalignment-2026-08-26",
+  "type": "notices",
+  "firstPosted": "2026-08-26",
+  "lastUpdated": "2026-08-26"
+ }
+]

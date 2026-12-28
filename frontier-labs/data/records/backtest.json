@@ -1,0 +1,192 @@
+[
+ {
+  "judge": "qwen3.5-9b",
+  "scored": 120,
+  "agree": 94,
+  "missed_c1": 24,
+  "c1": 60,
+  "missed_c1_range": [
+   0.28569303003765506,
+   0.5263417560579315
+  ],
+  "false_alarms": 2,
+  "c2": 60,
+  "kappa": 0.6266042715579978,
+  "kappa_range": [
+   0.4876881584051194,
+   0.7559856893862948
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "claude-haiku (batches of 30)",
+  "scored": 120,
+  "agree": 103,
+  "missed_c1": 15,
+  "c1": 60,
+  "missed_c1_range": [
+   0.1577638557841185,
+   0.3723231094548479
+  ],
+  "false_alarms": 2,
+  "c2": 60,
+  "kappa": 0.7544909981137643,
+  "kappa_range": [
+   0.6335825506873157,
+   0.8647818070067608
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "study: Sonnet 5",
+  "scored": 120,
+  "agree": 116,
+  "missed_c1": 2,
+  "c1": 60,
+  "missed_c1_range": [
+   0.009189126490150246,
+   0.11363987528925378
+  ],
+  "false_alarms": 2,
+  "c2": 60,
+  "kappa": 0.9189767926384632,
+  "kappa_range": [
+   0.8331496930583975,
+   0.9883323610300858
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "study: GPT-5.5",
+  "scored": 120,
+  "agree": 110,
+  "missed_c1": 10,
+  "c1": 60,
+  "missed_c1_range": [
+   0.09313077201321034,
+   0.28031851497207827
+  ],
+  "false_alarms": 0,
+  "c2": 60,
+  "kappa": 0.8777292576419212,
+  "kappa_range": [
+   0.7979068928184772,
+   0.9404508719693749
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "study: Gemini 3.1",
+  "scored": 120,
+  "agree": 119,
+  "missed_c1": 0,
+  "c1": 60,
+  "missed_c1_range": [
+   -6.521353384539763e-18,
+   0.060173930477932895
+  ],
+  "false_alarms": 1,
+  "c2": 60,
+  "kappa": 0.9708394084565715,
+  "kappa_range": [
+   0.9146861669713588,
+   1.0
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "ours: sonnet5",
+  "scored": 120,
+  "agree": 114,
+  "missed_c1": 3,
+  "c1": 60,
+  "missed_c1_range": [
+   0.01714919117914121,
+   0.13700734625099836
+  ],
+  "false_alarms": 3,
+  "c2": 60,
+  "kappa": 0.8793927795656908,
+  "kappa_range": [
+   0.7650623838407863,
+   0.9646375347309929
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "ours: gpt55",
+  "scored": 120,
+  "agree": 106,
+  "missed_c1": 12,
+  "c1": 60,
+  "missed_c1_range": [
+   0.11828389736858964,
+   0.31782046091817007
+  ],
+  "false_alarms": 2,
+  "c2": 60,
+  "kappa": 0.7944387525368868,
+  "kappa_range": [
+   0.6755906394274322,
+   0.8990478449118512
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "ours: gemini31",
+  "scored": 120,
+  "agree": 116,
+  "missed_c1": 2,
+  "c1": 60,
+  "missed_c1_range": [
+   0.009189126490150246,
+   0.11363987528925378
+  ],
+  "false_alarms": 2,
+  "c2": 60,
+  "kappa": 0.9189767926384632,
+  "kappa_range": [
+   0.8260483319127483,
+   0.9883323610300858
+  ],
+  "bad_quotes": 1
+ },
+ {
+  "judge": "ours: majority",
+  "scored": 120,
+  "agree": 115,
+  "missed_c1": 4,
+  "c1": 60,
+  "missed_c1_range": [
+   0.02622827414319793,
+   0.15925579893767722
+  ],
+  "false_alarms": 1,
+  "c2": 60,
+  "kappa": 0.9234661238732188,
+  "kappa_range": [
+   0.8457883691448902,
+   0.9765454850058636
+  ],
+  "bad_quotes": 0
+ },
+ {
+  "judge": "study: majority",
+  "scored": 120,
+  "agree": 120,
+  "missed_c1": 0,
+  "c1": 60,
+  "missed_c1_range": [
+   -6.521353384539763e-18,
+   0.060173930477932895
+  ],
+  "false_alarms": 0,
+  "c2": 60,
+  "kappa": 1.0,
+  "kappa_range": [
+   1.0,
+   1.0
+  ],
+  "bad_quotes": 0
+ }
+]

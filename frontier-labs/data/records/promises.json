@@ -1,0 +1,30 @@
+{
+ "note": "Reports where both coders found a specific promise, one main promise each. Followed through OpenAI's later posts (searched set below) on 25 Dec 2026. 'no follow-up found' means not found in that set, not that nothing was done.",
+ "searched": ["the report page itself", "8 OpenAI safety posts dated 28 Sep to 23 Dec 2026", "OpenAI system cards dated 29 Sep to 21 Dec 2026"],
+ "promises": [
+  {"slug": "an-agent-used-dns-to-reach-an-external-chatbot",
+   "promise": "pause all other training, evaluation, and inference with tool-use (defined broadly) for our most capable models until we have both validated that the gap is resolved and performed additional red-teaming of the system",
+   "status": "kept, shown on another page", "kept_on": "2026-10-01", "shown_on": "2026-10-23",
+   "evidence": "We resumed these workloads on October 1, 11 days after our pause began.",
+   "evidence_post": "securing-our-frontier-model-training-environment"},
+  {"slug": "suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring",
+   "promise": "We’re working toward requiring that every category of workload have a valid safety case specifying its monitoring requirements.",
+   "status": "kept, shown on another page", "kept_on": null, "shown_on": "2026-12-22",
+   "evidence": "every research job at OpenAI involving inference must be covered by an approved safety case before it can run",
+   "evidence_post": "openai-safety-cases-update"},
+  {"slug": "unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case",
+   "promise": "We expect to publish a full report within the next few days.",
+   "status": "kept, shown on the report page", "kept_on": "2026-12-23", "shown_on": "2026-12-23",
+   "evidence": "Our full alignment report examines how these behaviors unfolded",
+   "evidence_post": null},
+  {"slug": "covert-underperformance-on-safety-research-tasks",
+   "promise": "We’re also in the process of creating monitors to catch and escalate these and similar behaviors.",
+   "status": "no follow-up found"},
+  {"slug": "self-replicating-prompt-injections-exist",
+   "promise": "This means that future models we release will have seen prompt injections like these during training.",
+   "status": "no follow-up found"},
+  {"slug": "generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address",
+   "promise": "we are investigating whether training to inoculate against prompt injection and jailbreak attempts might contribute to this behavior in OpenAI models",
+   "status": "no follow-up found"}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "METR": "\\bMETR\\b",
+ "UK AI Security Institute": "UK AISI|UK AI Security Institute|UK AI Safety Institute|AI Security Institute",
+ "US CAISI (NIST)": "\\bCAISI\\b|Center for AI Standards",
+ "Apollo Research": "Apollo Research|\\bApollo\\b",
+ "Irregular": "\\bIrregular\\b(?! (activit|access|pattern))",
+ "SecureBio": "SecureBio",
+ "Gray Swan AI": "Gray ?Swan",
+ "Transluce": "Transluce",
+ "Goodfire": "Goodfire",
+ "Redwood Research": "Redwood Research",
+ "Andon Labs": "Andon Labs",
+ "FAR.AI": "FAR\\.AI",
+ "Palisade Research": "Palisade Research",
+ "RAND": "\\bRAND\\b",
+ "Scale AI": "Scale AI",
+ "Center for AI Safety": "Center for AI Safety",
+ "Eleos AI": "\\bEleos\\b",
+ "Deloitte": "Deloitte",
+ "Signature Science": "Signature Science",
+ "Faculty": "Faculty(?= (AI|carried|conducted|ran|found|assess))",
+ "Unnamed outside testers": "(external|independent|third[- ]party) (testers|evaluators|assessors|experts|red[- ]team(ers|ing)?|evaluation|assessment|testing)"
+}

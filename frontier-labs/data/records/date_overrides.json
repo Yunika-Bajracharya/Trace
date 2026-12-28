@@ -1,0 +1,8 @@
+{
+ "an-agent-used-dns-to-reach-an-external-chatbot": {
+  "discovered": [
+   "2026-09-20"
+  ],
+  "quote": "Our misalignment monitoring system flagged the behavior within 15 minutes and a person began reviewing it three minutes after that."
+ }
+}

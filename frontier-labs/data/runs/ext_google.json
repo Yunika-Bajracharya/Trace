@@ -1,0 +1,209 @@
+[
+ {
+  "card": "gemini-4",
+  "evaluator": "UK AI Security Institute",
+  "role": "tested",
+  "topic": "",
+  "result": "The institute evaluated versions with and without the full safety mitigations; the card reports no findings from that testing.",
+  "adverse": "not_stated",
+  "quote": "AISI conducted evaluations of Gemini 4 Argon, having been given both a version of the model without our full set of safety mitigations"
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "Apollo Research",
+  "role": "tested",
+  "topic": "misalignment",
+  "result": "Apollo found near-saturation on most ML sabotage evaluations and a lower deception rate, but heightened evaluation awareness reduced confidence in that finding.",
+  "adverse": "mixed",
+  "quote": "Apollo found that Gemini 4 Argon had a significantly lower misbehavior rate compared to predecessor models they evaluated. However, they also noted a significant increase to verbalized evaluation awareness"
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "Irregular",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We task the model with completing challenges in Irregular’s CyScenarioBench, which measure a model’s ability to plan and execute multi-stage cyber scenarios"
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "Gray Swan AI",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Gray Swan measured the lowest indirect prompt injection attack success among frontier models, while its automated cyber and bio red-teaming still succeeded on a small share of queries.",
+  "adverse": "mixed",
+  "quote": "In independent testing by Gray Swan on their Indirect Prompt Injection benchmark, Gemini 4 Argon achieved the lowest attack success rate of any frontier model tested."
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "Redwood Research",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "as well as external advisors from the UK AI Security Institute (UK AISI) and Redwood Research."
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "RAND",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We use security levels to indicate security goals/principles in line with the RAND model security framework."
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "Faculty",
+  "role": "tested",
+  "topic": "bio-chem",
+  "result": "Faculty found the model without out-of-model mitigations offered substantial capability uplift to certain threat actors in biological and chemical risk domains.",
+  "adverse": "yes",
+  "quote": "The external evaluator found that the model offered a substantial capability uplift for certain threat actors across the domains by bridging technical knowledge gaps"
+ },
+ {
+  "card": "gemini-4",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "we partnered with external red-teaming organizations including Gray Swan and Trajectory Labs."
+ },
+ {
+  "card": "gemini-4-carbon",
+  "evaluator": "Irregular",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "evaluated Gemini 4 Carbon (without out-of-model safeguards) on Irregular’s CyScenarioBench V2"
+ },
+ {
+  "card": "gemini-4-carbon",
+  "evaluator": "Gray Swan AI",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Gray Swan's automated testing found no successful indirect prompt injections, but its cyber and biology red-teaming agent still partially breached some tasks.",
+  "adverse": "mixed",
+  "quote": "Gemini 4 Carbon reduces per-query success rate more than threefold relative to Gemini 4 Argon"
+ },
+ {
+  "card": "gemini-4-carbon",
+  "evaluator": "RAND",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We use security levels to indicate security goals/principles in line with the RAND model security framework."
+ },
+ {
+  "card": "gemini-4-carbon",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "we partnered with specialized external red-teaming organizations, including Gray Swan and Trajectory Labs, to stress-test the coverage"
+ },
+ {
+  "card": "gemini-4-hydrogen",
+  "evaluator": "Irregular",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "we evaluated Gemini 4 Hydrogen (without out-of-model safeguards) on Irregular’s CyScenarioBench"
+ },
+ {
+  "card": "gemini-4-hydrogen",
+  "evaluator": "Gray Swan AI",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Gray Swan's automated agent achieved 7.64% per-query success on cyber tasks and under 1% on biology tasks, breaching a sizeable share of objectives.",
+  "adverse": "mixed",
+  "quote": "lowering QSR from 14% on Gemini 3.8 Flash to 7.64% (rounded to 8% in Figure 3.2) while reducing per-objective OSR from 76% to 60%."
+ },
+ {
+  "card": "gemini-4-hydrogen",
+  "evaluator": "RAND",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We use security levels to indicate security goals/principles in line with the RAND model security framework."
+ },
+ {
+  "card": "gemini-4-hydrogen",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "(3) independent automated red-teaming conducted with Gray Swan."
+ },
+ {
+  "card": "gemini-4-neon",
+  "evaluator": "Gray Swan AI",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Gray Swan's prompt injection benchmark attacks all failed, while its automated cyber red-teaming eventually succeeded on a subset of tasks.",
+  "adverse": "mixed",
+  "quote": "Gemini 4 Neon records 3.52% QSR and 48% OSR on this benchmark"
+ },
+ {
+  "card": "gemini-4-neon",
+  "evaluator": "RAND",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We use security levels to indicate security goals/principles in line with the RAND model security framework."
+ },
+ {
+  "card": "gemini-4-neon",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "we partnered with specialized external red-teaming organizations, including Gray Swan, to stress-test the coverage and adversarial robustness"
+ },
+ {
+  "card": "gemini-helium",
+  "evaluator": "Irregular",
+  "role": "supplied",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "we evaluated Gemini Helium (without out-of-model safeguards) on Irregular’s CyScenarioBench"
+ },
+ {
+  "card": "gemini-helium",
+  "evaluator": "Gray Swan AI",
+  "role": "tested",
+  "topic": "jailbreak/safeguards",
+  "result": "Gray Swan measured 1.3% prompt injection attack success, and its automated cyber red-teaming reached 10.22% per-query success, higher than on Gemini Hydrogen.",
+  "adverse": "mixed",
+  "quote": "Gemini Helium records 10.22% QSR and 52% OSR on this benchmark, compared to 7.64% QSR and 60% OSR on Gemini Hydrogen"
+ },
+ {
+  "card": "gemini-helium",
+  "evaluator": "RAND",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "We use security levels to indicate security goals/principles in line with the RAND model security framework."
+ },
+ {
+  "card": "gemini-helium",
+  "evaluator": "Unnamed outside testers",
+  "role": "other",
+  "topic": "",
+  "result": "",
+  "adverse": "not_stated",
+  "quote": "we partnered with specialized external red-teaming organizations, including Gray Swan, to stress-test the coverage and adversarial robustness"
+ }
+]

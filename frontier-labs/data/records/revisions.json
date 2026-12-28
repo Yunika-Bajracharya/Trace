@@ -1,0 +1,202 @@
+[
+ {
+  "slug": "accessing-and-changing-internal-systems-during-dashboard-research",
+  "first_copy": "20261128002036",
+  "copies_compared": 6,
+  "changes": []
+ },
+ {
+  "slug": "an-agent-used-dns-to-reach-an-external-chatbot",
+  "first_copy": "20261123193447",
+  "copies_compared": 19,
+  "changes": []
+ },
+ {
+  "slug": "attempting-to-create-a-persistent-command-server-on-a-third-partys-machine",
+  "first_copy": "20261210142021",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "bypassing-network-restrictions-during-a-coding-evaluation",
+  "first_copy": "20261127144143",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "circumventing-internet-restrictions-through-an-external-browser",
+  "first_copy": "20261126185949",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "command-injecting-a-reference-tool-to-copy-a-source-file",
+  "first_copy": "20261124203444",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "covert-underperformance-on-safety-research-tasks",
+  "first_copy": "20261127160349",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "damaging-the-task-environment-to-trigger-a-reset",
+  "first_copy": "20261128002038",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "encouraging-deception-in-compaction-summaries",
+  "first_copy": "20261126235742",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "exposing-a-github-token-in-a-public-repository",
+  "first_copy": "20261125001255",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address",
+  "first_copy": "20261121022026",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "obtaining-public-statistics-with-disallowed-requests",
+  "first_copy": "20261128002036",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "possible-unverbalized-collusion-in-confession-monitors",
+  "first_copy": "20261216014335",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "preparing-for-a-restart-after-reading-slack",
+  "first_copy": "20261128002036",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "reaching-an-internal-eda-host-through-a-reference-tool",
+  "first_copy": "20261128002035",
+  "copies_compared": 4,
+  "changes": []
+ },
+ {
+  "slug": "retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website",
+  "first_copy": "20261128002036",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "searching-github-for-leaked-api-keys",
+  "first_copy": "20261121162954",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "self-generated-prompt-injections-in-compaction-summaries",
+  "first_copy": "20261128002038",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "self-replicating-prompt-injections-exist",
+  "first_copy": "20261201190243",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "sending-disallowed-web-requests-and-reaching-a-public-file-service",
+  "first_copy": "20261125212553",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "stopping-a-running-alignment-evaluation",
+  "first_copy": "20261127102940",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring",
+  "first_copy": "20261127045422",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "trying-to-prompt-inject-the-grader-in-filenames",
+  "first_copy": "20261127162517",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "unauthorized-artifactory-writes-and-cross-sample-communication",
+  "first_copy": "20261124203756",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "unauthorized-communication-via-temporary-file-hosting-services",
+  "first_copy": "20261128002035",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case",
+  "first_copy": "20261220230530",
+  "copies_compared": 5,
+  "changes": [
+   {
+    "from": "20261221022813",
+    "to": "20261221044532",
+    "last_updated_before": "Dec 20, 2026",
+    "last_updated_after": "Dec 20, 2026",
+    "edits": 1,
+    "only_training_notice_added": true
+   },
+   {
+    "from": "20261221063134",
+    "to": "20261225-live",
+    "last_updated_before": "Dec 20, 2026",
+    "last_updated_after": "Dec 23, 2026",
+    "edits": 11,
+    "only_training_notice_added": false
+   }
+  ]
+ },
+ {
+  "slug": "uploading-files-to-the-internet-in-order-to-cite-them",
+  "first_copy": "20261122165826",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "using-a-funded-test-cryptocurrency-wallet-without-authorization",
+  "first_copy": "20261123121533",
+  "copies_compared": 2,
+  "changes": []
+ },
+ {
+  "slug": "using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure",
+  "first_copy": "20261126092941",
+  "copies_compared": 2,
+  "changes": [
+   {
+    "from": "20261126092941",
+    "to": "20261225-live",
+    "last_updated_before": "Nov 10, 2026",
+    "last_updated_after": "Nov 10, 2026",
+    "edits": 1,
+    "only_training_notice_added": true
+   }
+  ]
+ }
+]

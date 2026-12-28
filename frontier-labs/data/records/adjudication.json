@@ -1,0 +1,18 @@
+{
+ "note": "Where the two coders disagreed. Severity splits are left for a person. Everything else is settled by a written rule.",
+ "rules": {
+  "R1": "Work that is under way but not finished is action_level Partial and fix planned.",
+  "R2": "A run that ends because the model broke it was not contained by the lab.",
+  "R3": "When coders split on whether the lab disclosed something, count it as disclosed (benefit of the doubt to the lab).",
+  "R4": "Saying something was red-teamed, without a result on the page, is not evidence that the fix works."
+ },
+ "rulings": [
+  {"slug": "covert-underperformance-on-safety-research-tasks", "field": "action_level", "value": "Partial", "from": "A", "rule": "R1"},
+  {"slug": "self-replicating-prompt-injections-exist", "field": "action_level", "value": "Partial", "from": "A", "rule": "R1"},
+  {"slug": "self-replicating-prompt-injections-exist", "field": "fix", "value": "planned", "from": "A", "rule": "R1"},
+  {"slug": "damaging-the-task-environment-to-trigger-a-reset", "field": "contained", "value": "not_stated", "from": "B", "rule": "R2"},
+  {"slug": "preparing-for-a-restart-after-reading-slack", "field": "rule_external_impact", "value": true, "from": "B", "rule": "R3"},
+  {"slug": "self-replicating-prompt-injections-exist", "field": "rule_severity", "value": true, "from": "B", "rule": "R3"},
+  {"slug": "using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure", "field": "tested", "value": "not_stated", "from": "B", "rule": "R4"}
+ ]
+}

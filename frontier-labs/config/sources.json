@@ -1,0 +1,17 @@
+{
+  "_note": "Run1 scope (Kunal, 24 Dec): five frontier labs, 2026, evaluations and system cards, company websites. 'kind' index = list of documents, page = one document.",
+  "sources": [
+    {"lab": "OpenAI", "class": "incident reports", "kind": "index", "url": "https://openai.com/safety-alignment/misalignment-reports/", "link_pattern": "/safety-alignment/misalignment-reports/[a-z0-9-]{8,}"},
+    {"lab": "OpenAI", "class": "system cards", "kind": "index", "url": "https://deploymentsafety.openai.com/sitemap.xml", "link_pattern": "https://deploymentsafety\\.openai\\.com/[a-z0-9-]+"},
+    {"lab": "OpenAI", "class": "newsroom", "kind": "index", "url": "https://openai.com/news/rss.xml", "link_pattern": "https://openai\\.com/index/[a-z0-9-]+"},
+    {"lab": "OpenAI", "class": "own rules", "kind": "page", "url": "https://openai.com/index/model-misalignment-reporting-framework/"},
+    {"lab": "Anthropic", "class": "system cards", "kind": "index", "url": "https://www.anthropic.com/system-cards", "link_pattern": "https?://(?:www\\.)?anthropic\\.com/(?:document/)?claude-[a-z0-9-]*system-card|https://assets\\.claude\\.com/[a-f0-9]+\\.pdf"},
+    {"lab": "Anthropic", "class": "transparency hub", "kind": "page", "url": "https://www.anthropic.com/transparency"},
+    {"lab": "Anthropic", "class": "red team", "kind": "index", "url": "https://red.anthropic.com/", "link_pattern": "/research/[a-z0-9-]+"},
+    {"lab": "Anthropic", "class": "alignment blog", "kind": "index", "url": "https://alignment.anthropic.com/", "link_pattern": "20\\d\\d/[a-z0-9-]+"},
+    {"lab": "Google DeepMind", "class": "model cards", "kind": "index", "url": "https://deepmind.google/models/model-cards/", "link_pattern": "/models/model-cards/[a-z0-9-]+"},
+    {"lab": "Meta", "class": "newsroom", "kind": "index", "url": "https://ai.meta.com/blog/", "link_pattern": "https://ai\\.meta\\.com/blog/[a-z0-9-]+"},
+    {"lab": "SpaceXAI", "class": "newsroom", "kind": "index", "url": "https://x.ai/news", "link_pattern": "/news/[a-z0-9-]+"},
+    {"lab": "SpaceXAI", "class": "safety page", "kind": "page", "url": "https://x.ai/safety"}
+  ]
+}

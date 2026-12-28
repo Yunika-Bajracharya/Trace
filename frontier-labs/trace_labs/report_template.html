@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who checked the fix</title>
+<meta name="claude:search" content="A research report on 29 OpenAI reports about its own models misbehaving: how many say a fix was made, tested, or checked by outsiders. Shows bar charts, a timeline of one promise, a dot plot of days to publication, a judge accuracy test and a filterable table of all reports. Deep green first screen, white below.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a17);--ink:light-dark(#10211e,#e9f3ee);--soft:light-dark(#4b5c58,#a9beb7);--line:light-dark(#c9d6d1,#24433c);--field:light-dark(#e6f5c8,#12332d);--bar:light-dark(#00463c,#a9d9a0);--hot:light-dark(#d9412c,#ff8a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(30px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,.n{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px);max-width:24ch}h2{font-size:clamp(24px,3.2vw,34px);max-width:26ch}h3{font-size:19px;line-height:1.25}
+p{max-width:68ch;margin:12px 0}a{color:inherit;text-underline-offset:3px}
+.top{background:#00463c;color:#fff}.top a:focus-visible,.top button:focus-visible{outline-color:#e6f5c8}
+.note{font-size:14px;color:#d5e8c9;margin:0 0 22px}.lead{font-size:18px}
+.fun{display:grid;gap:14px;margin-top:30px}.fun div{display:grid;grid-template-columns:clamp(48px,7vw,72px) minmax(0,1fr);gap:4px 16px;align-items:center}
+.fun .n{font-size:clamp(34px,5vw,54px);text-align:right;font-variant-numeric:tabular-nums}.fun i{display:block;height:clamp(20px,3vw,30px);background:#e6f5c8}
+.fun .hot i{background:#ff6f59}.fun span{grid-column:2;font-size:16px}
+.alt{background:var(--field)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);align-items:start}
+.bars{display:grid;gap:14px;margin:20px 0}.bars b{font-weight:600}.bars div>span{display:flex;justify-content:space-between;gap:12px}.bars i{display:block;height:14px;background:var(--bar);margin-top:4px}.bars .hot i{background:var(--hot)}
+ol.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps li{border-top:4px solid var(--bar);padding:14px 18px 0 0}.steps li.hot{border-color:var(--hot)}.steps b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px}
+svg{width:100%;height:190px;display:block}svg text{font:14px Inter,sans-serif;fill:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--soft)}
+.f{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--bar);border-radius:4px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--bar);color:var(--bg)}a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.s{font-size:14px;color:var(--soft)}ul{padding-left:20px;max-width:68ch}li{margin:6px 0}
+@media(max-width:720px){.two,ol.steps{grid-template-columns:minmax(0,1fr);}.steps li{border-top:0;border-left:4px solid var(--bar);padding:0 0 20px 16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft)}}
+</style></head><body>
+<header class="band top"><div class="in">
+<p class="note">Draft for the TRACE team, 25 December 2026. Two AI models coded every report and code checked every quote. No person has checked the labels yet.</p>
+<h1>OpenAI says most problems are fixed. Its reports rarely show a test.</h1>
+<p class="lead">OpenAI has published 29 reports about its own models misbehaving. We found no series like it from the other four labs we follow. We read every one and asked how far the fix got.</p>
+<div class="fun" id="fun"></div>
+<p class="note" style="margin:22px 0 0">This counts what each report page says. A lab may have tested a fix without saying so there.</p>
+</div></header>
+
+<section class="band"><div class="in two"><div>
+<h2>Most reports skip something OpenAI said they would include</h2>
+<p>OpenAI's <a href="https://openai.com/index/model-misalignment-reporting-framework/">reporting framework</a> says each full report will describe how severe the behaviour was, any impact outside the company, and when it was found. <b id="miss"></b> of 29 leave out at least one of those. All 29 name the setting and the model.</p>
+</div><div class="bars" id="gaps"></div></div></section>
+
+<section class="band alt"><div class="in"><h2>Newer problems were published sooner</h2>
+<p>Days from finding a problem to publishing it, for the 21 reports that give both dates. The middle value was 106 days for problems found before the framework started on 16 September. All six found since took 35 days or less.</p>
+<svg id="lag" role="img" aria-label="Dot plot of days from discovery to publication, before and after 16 September 2026"></svg>
+<p class="s">This may flatter the recent group: a problem found in October and still unpublished is not in the data yet.</p></div></section>
+
+<section class="band"><div class="in"><h2>One promise was kept, but its own report never says so</h2>
+<p>In September a model in training got onto the internet through a gap in the network rules. OpenAI's report promised a pause until the gap was closed and tested. A tracker that only reads the report would call this still open.</p>
+<ol class="steps"><li><b>20 September</b>The incident. Training is paused.</li><li><b>25 September</b><a href="https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/">The report</a> promises a pause "until we have both validated that the gap is resolved" and tested further.</li><li><b>1 October</b>Training resumes. This is announced on 23 October in <a href="https://openai.com/index/securing-our-frontier-model-training-environment">a separate post</a>.</li><li class="hot"><b>25 December</b>The report was last updated on 25 September. It still reads as if the pause is on.</li></ol>
+<p>We followed the main promise in six reports. Three were kept, and two of those were only confirmed on other pages. For the other three we found no follow-up in OpenAI's later safety posts and system cards.</p></div></section>
+
+<section class="band alt"><div class="in two"><div><h2>Outside checks do happen, and they matter</h2>
+<p>Before GPT-6.2 was released, the UK AI Security Institute found "a substantial regression in robustness". OpenAI changed the model and its safeguards and believes the problem is reduced, but the <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/">system card</a> says the institute "has not validated this at the time of writing".</p>
+<p>METR and Redwood Research staff also tested OpenAI's internal monitoring and <a href="https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/">found new weaknesses</a>. Their test covers the system as it was on 21 July, not the expanded one that many reports name as the fix.</p></div>
+<div><h3>Outside tests named in system cards since 29 August</h3><div class="bars" id="ext"></div>
+<p class="s">21 tests by six named organisations, in 21 cards from OpenAI, Google DeepMind and SpaceXAI. These are leads for new findings, not findings yet. Six Anthropic cards have not been read, so Anthropic is missing here, not absent.</p></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Cheap AI judges miss too many serious findings</h2>
+<p>We gave judges 120 findings that people had already labelled, half of them serious. We set the limit before scoring any of them: miss no more than 6 of the 60 serious ones.</p>
+<p>The two cheap judges missed far more. Counting a finding as serious if either one flags it still missed 9. One of the study's own judges, GPT-5.5, was also over the limit. The study's majority vote of three missed __MAJ__, which is why we should keep three strong judges from three companies.</p>
+<p class="s">The study's human labels were made with the three study judges' votes in view, which favours those three. The small Claude model judged in batches of 30; the others saw one finding at a time.</p></div><div class="bars" id="jud"></div></div></section>
+
+<section class="band alt"><div class="in"><h2>All 29 reports</h2><div class="f" id="flt"></div><p class="s" id="cnt" aria-live="polite"></p>
+<table class="stack"><thead><tr><th>Report</th><th>Significant</th><th>Fix</th><th>Test shown</th><th>Found by</th><th>Days to publish</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<section class="band"><div class="in two"><div><h2>How it fits together</h2><ul>
+<li><b>Collect.</b> Save each page daily and keep every version. A page that cannot be read is an error, never "no result".</li>
+<li><b>Code.</b> Two models code each report separately against fixed rules. Code rejects any value without an exact quote.</li>
+<li><b>Decide.</b> Disagreements go to a person. Three severity labels are waiting now.</li>
+<li><b>Follow up.</b> Search the lab's later posts for what happened to each promise.</li>
+<li><b>Publish.</b> Export to the format of <a href="https://trace-ten-beta.vercel.app/">the TRACE dashboard</a>, marked as the lab's own report so it stays out of the main figures.</li></ul></div>
+<div><h2>What we need from the team</h2><ul>
+<li>Agree the pass marks, which were fixed before scoring.</li><li>Settle three severity labels.</li><li>One or two people to label 100 findings without seeing model votes. The page is ready.</li><li>A key for GPT and Gemini, so the coders are not both Claude models.</li></ul>
+<h3 style="margin-top:26px">Limits</h3><ul><li>Publishing these reports is a sign of openness. It does not mean OpenAI has more problems than labs that publish none.</li><li>Both coders are Claude models, which may share blind spots.</li><li>"No follow-up found" covers the pages we searched, not everything OpenAI has done.</li></ul></div></div></section>
+<script>{
+const D=__DATA__,$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+$('fun').innerHTML=D.funnel.map(([n,t,h])=>`<div class="${h?'hot':''}"><b class="n">${n}</b><i style="width:${n/29*100}%"></i><span>${E(t)}</span></div>`).join('');
+$('miss').textContent=D.missing;
+const bars=(id,rows,max)=>$(id).innerHTML=rows.map(([t,n,l,h])=>`<div class="${h?'hot':''}"><span><b>${E(t)}</b><span>${E(l)}</span></span><i style="width:${n/max*100}%"></i></div>`).join('');
+bars('gaps',D.gaps.map(([t,n])=>[t,n,`missing in ${n} of 29`,1]),29);
+bars('ext',D.ext.map(([t,n])=>[t,n,`${n} ${n===1?'test':'tests'}`]),D.ext[0][1]);
+bars('jud',D.judges.map(([t,n])=>[t,n,`missed ${n} of 60`,n>6]),60);
+const svg=$('lag'),draw=()=>{const w=svg.clientWidth,x=d=>14+d/200*(w-34);let o='';
+[0,50,100,150,200].forEach(t=>o+=`<line x1="${x(t)}" x2="${x(t)}" y1="8" y2="160" stroke="var(--line)"/><text x="${x(t)}" y="182" text-anchor="middle">${t}</text>`);
+[['Found before 16 September',D.before,24,'var(--bar)'],['Found since',D.after,100,'var(--hot)']].forEach(([l,v,y,c])=>{o+=`<text x="14" y="${y}" font-weight="600">${l}</text>`;const seen={};v.forEach(d=>{const k=Math.round(x(d)/13),n=seen[k]=(seen[k]||0)+1;o+=`<circle cx="${x(d)}" cy="${y+44-(n-1)*13}" r="6" fill="${c}"><title>${d} days</title></circle>`})});svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const F=[['All',r=>1],['Significant',r=>r.sev==='Yes'],['Needs a person',r=>r.sev==='Undecided'],['Reached outside OpenAI',r=>r.out],['No fix stated',r=>r.fix==='Not stated'],['Test shown',r=>r.test!=='No']];let cur=0;
+const show=()=>{const v=D.rows.filter(F[cur][1]);$('cnt').textContent=`Showing ${v.length} of 29`;
+$('flt').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${f[0]}</button>`).join('');
+$('rows').innerHTML=v.map(r=>`<tr><td data-l="Report"><a href="${E(r.url)}">${E(r.title)}</a><br><span class="s">${E(r.text)}</span></td><td data-l="Significant">${r.sev}</td><td data-l="Fix">${r.fix}</td><td data-l="Test shown">${r.test}</td><td data-l="Found by">${r.by}</td><td data-l="Days">${r.days??'Date missing'}</td></tr>`).join('')};
+$('flt').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;show();$('flt').children[cur].focus()}};show();
+}</script></body></html>
