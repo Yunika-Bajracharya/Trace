@@ -123,6 +123,12 @@ class Findings(unittest.TestCase):
         self.assertEqual("".join(sections(t)), t)
         self.assertGreater(len(sections(t)), 1)
 
+    def test_new_findings_are_not_skipped_on_resume(self):
+        from trace_labs.batch import batches, todo
+        old = [{"id": f"x{n}"} for n in range(25)]
+        left = todo(old + [{"id": "new"}], {i["id"] for i in old})
+        self.assertEqual(batches(left), [{"id": "new", "items": [{"id": "new"}]}])
+
     def test_repeats_need_the_same_figure(self):
         from trace_labs.findings import drop_repeats
         f = lambda i, t: {"id": i, "card": "c", "institution": "Lab", "finding": t}

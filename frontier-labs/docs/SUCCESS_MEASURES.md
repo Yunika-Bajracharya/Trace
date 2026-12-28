@@ -61,3 +61,10 @@ Same 120 findings and prompt, but ten findings per call. Used only for provision
 
 - The either-one rule was chosen after seeing these results, so treat the last row as a guide, not a proper test.
 - Every finding the two split on goes to a person. Final labels should come from the study's three judges or people.
+
+### Lab responses from the free models: not good enough to use
+
+- On 110 outside testers' findings the two models gave the same response level only 45 times (kappa 0.17). On the simpler question "did the lab
+  say it did something about this?" kappa is 0.51, below our 0.60 mark. Tier is fine (kappa 0.69).
+- So every claimed action was read again against the card. For OpenAI, Google and Meta, 1 of 22 held up as a fix and 4 as plans. The 14 for
+  Anthropic still need a person. See `data/records/action_check.json`.

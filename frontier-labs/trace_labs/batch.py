@@ -32,7 +32,7 @@ Return {"results": [ ... ]} with one object per finding, in the same order. Each
 def batches(items, size=10):
     items = sorted(items, key=lambda i: i["id"])
     random.Random(0).shuffle(items)  # so neighbours are not all from one report
-    return [{"id": f"b{n}", "items": items[n:n + size]} for n in range(0, len(items), size)]
+    return [{"id": items[n]["id"], "items": items[n:n + size]} for n in range(0, len(items), size)]
 
 
 def ask(name, system, blocks, ids, **kw):
@@ -59,9 +59,14 @@ def respond(name, b):
     return {"id": b["id"], "rows": [coded(FREE[name], i, got[i], t) for i, t in ctx.items()]}
 
 
+def todo(items, done):
+    """Resume by finding, not by batch: the list grows when new cards are read, so batch positions shift."""
+    return [i for i in items if i["id"] not in done]
+
+
 def run(fn, names, items, prefix, workers=1, size=10):
     with ThreadPoolExecutor(len(names)) as ex:
-        list(ex.map(lambda n: run_all(lambda b: fn(n, b), batches(items, size), Path(f"{prefix}_{n}.jsonl"), workers), names))
+        list(ex.map(lambda n: run_all(lambda b: fn(n, b), batches(todo(items, rows(prefix, n)), size), Path(f"{prefix}_{n}.jsonl"), workers), names))
 
 
 def rows(prefix, name):
