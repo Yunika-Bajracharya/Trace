@@ -12,6 +12,7 @@
   --acted: light-dark(#0b3f6b, #d0eafa);
   --link: light-dark(#0b4d80, #9fd2f3);
   --line: light-dark(#7d8a90, #75838a); /* edges of inputs and buttons */
+  --bar: 66px; /* height of the header */
   --radius: 5px; /* corners of buttons and boxes; circles stay round */
   --radius-small: 2px; /* small marks: chart squares and bars, items inside a box */
   --gutter: max(5vw, 18px);
@@ -89,6 +90,16 @@ h1:focus {
   overflow: hidden;
   clip-path: inset(50%);
 }
+/* Selected text: the site's dark blue on white areas, its light blue on the dark blue areas */
+::selection {
+  background: #0b3f6b;
+  color: #fff;
+}
+.hero ::selection,
+footer ::selection {
+  background: #8cc6ea;
+  color: #0a2740;
+}
 .skip {
   position: absolute;
   left: -999px;
@@ -162,7 +173,7 @@ html::after {
   opacity: 0.42;
 }
 
-/* The header: a flat bar across the whole page. The brand starts where the page's text starts. */
+/* The header: a white bar across the whole page. The brand starts where the page's text starts. */
 .top {
   position: sticky;
   top: 0;
@@ -170,11 +181,9 @@ html::after {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  height: 66px;
+  height: var(--bar);
   padding-inline: max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter)));
-  background: #fffffff0;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: #fff;
   border-bottom: 1px solid #0b3f6b26;
 }
 body:has(.home, .detail) .top {
@@ -194,7 +203,7 @@ body:has(.home, .detail) .top {
 }
 .brand path {
   fill: none;
-  stroke: var(--none);
+  stroke: var(--acted);
   stroke-width: 1.5;
 }
 .brand circle {
@@ -232,8 +241,8 @@ body:has(.home, .detail) .top {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
-  height: 2px;
-  background: var(--none);
+  height: 1.5px;
+  background: var(--acted);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -649,6 +658,9 @@ footer::before {
 .hero {
   isolation: isolate;
   overflow: hidden;
+  /* fills the screen below the header, and grows if the words need more room */
+  min-height: calc(100vh - var(--bar));
+  min-height: calc(100svh - var(--bar));
 }
 /* The light: twice the section's size, so that it can move without showing an edge */
 .hero .light {
@@ -712,7 +724,9 @@ footer::before {
   z-index: 1;
   display: block;
   width: 100%;
-  height: clamp(210px, 22vw, 360px);
+  height: clamp(150px, 36vh, 460px);
+  height: clamp(150px, 36svh, 460px);
+  flex: none;
   pointer-events: none;
   overflow: visible;
   animation: year 6s 0.9s cubic-bezier(0.45, 0, 0.4, 1) backwards;
@@ -738,7 +752,6 @@ footer::before {
   .hero {
     display: grid;
     align-items: center;
-    min-height: clamp(400px, 37.5vw, 580px);
   }
   .hero .wrap {
     width: 100%;
@@ -770,7 +783,13 @@ footer::before {
 }
 /* Narrow screens: the same space above and below the text, then the graph, which ends the section */
 @media (max-width: 930px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
   .hero .wrap {
+    width: 100%;
+    margin-block: auto;
     padding-block: 48px;
   }
 }
@@ -1683,6 +1702,9 @@ footer {
 footer .wrap {
   position: relative;
 }
+footer .brand path {
+  stroke: var(--ink);
+}
 footer .brand circle {
   fill: var(--ink);
 }
@@ -1754,9 +1776,12 @@ footer .foot-note a {
   }
 }
 @media (max-width: 900px) {
+  :root {
+    --bar: 58px;
+  }
   .top {
     grid-template-columns: 1fr auto;
-    height: 58px;
+    height: var(--bar);
     padding-right: calc(var(--gutter) - 12px);
   }
   .burger {
@@ -1802,6 +1827,7 @@ footer .foot-note a {
   .top nav a:last-child {
     border-bottom: 0;
   }
+  /* in the phone menu the line is at the screen's edge */
   .top nav a::after {
     inset: 12px auto 12px calc(var(--gutter) * -1);
     width: 3px;
