@@ -1,9 +1,11 @@
 """System cards and safety reports: who outside the lab tested the model?
 
+python -m trace_labs.cards find LAB   look for cards the lab has published that config/cards.json is missing
 python -m trace_labs.cards get        download the cards in config/cards.json (kept local)
 python -m trace_labs.cards mentions   find named outside evaluators, with the passage, for a reader to classify
 python -m trace_labs.cards publish    check the readers' quotes and write data/records/outside_tests.json
 """
+import html
 import json
 import re
 import sys
@@ -14,6 +16,36 @@ from .text import html_to_text, main_content, pdf_to_text, quote_in
 
 CARDS = ROOT / "config" / "cards.json"
 DIR = ROOT / "data" / "private" / "cards"
+
+
+# Where each lab lists its own cards, with the title and date it gives them. Run1 starts at 2026.
+INDEX = {"OpenAI": {"url": "https://deploymentsafety.openai.com/", "base": "https://deploymentsafety.openai.com/",
+                    "row": r'"title":\[0,"([^"]+)"\],"date":\[0,"(\d{4}-\d\d-\d\d)"\],"href":\[0,"/([a-z0-9-]+)"\]'}}
+SINCE = "2026-01-01"
+# Images, sound, voice and classifier cards: listed so coverage can be checked, left out of the frontier text and agent scope.
+PRODUCT = re.compile(r"(?i)image|sound|video|sora|voice|live|dots|csam|transcribe|realtime")
+
+
+def find(lab: str, write: bool = True) -> list[dict]:
+    """The lab's own index against config/cards.json. New cards are added unread; scope is a guess for a person to confirm."""
+    cfg = INDEX[lab]
+    outcome, status, body = get(cfg["url"], 60)
+    if outcome != "ok":
+        raise SystemExit(f"{lab} index not readable: {outcome} {status}")
+    rows = re.findall(cfg["row"], html.unescape(body.decode("utf-8", "replace")))
+    if not rows:
+        raise SystemExit(f"{lab} index gave no cards: the page layout has changed")
+    cards = json.loads(CARDS.read_text())
+    have = {c["url"].rstrip("/") for c in cards}
+    new = [{"id": slug, "lab": lab, "date": date, "url": cfg["base"] + slug + "/", "title": title,
+            "scope": "product" if PRODUCT.search(slug) else "frontier"}
+           for title, date, slug in rows if cfg["base"] + slug not in have and date >= SINCE]
+    print(f"{lab}: {len(rows)} cards listed, {len(new)} not in config/cards.json")
+    for c in sorted(new, key=lambda c: c["date"]):
+        print(f"  {c['date']}  {c['scope']:8} {c['id']}")
+    if new and write:
+        CARDS.write_text(json.dumps(cards + sorted(new, key=lambda c: c["date"]), indent=1) + "\n")
+    return new
 
 
 def fetch_card(c):
@@ -82,7 +114,9 @@ def publish():
 
 if __name__ == "__main__":
     DIR.mkdir(parents=True, exist_ok=True)
-    if sys.argv[1] == "get":
+    if sys.argv[1] == "find":
+        find(sys.argv[2])
+    elif sys.argv[1] == "get":
         with ProcessPoolExecutor(6) as ex:
             for r in ex.map(fetch_card, json.loads(CARDS.read_text())):
                 print(*r, flush=True)

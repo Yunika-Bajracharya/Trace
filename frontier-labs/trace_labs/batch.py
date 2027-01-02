@@ -66,7 +66,7 @@ def todo(items, done):
 
 def run(fn, names, items, prefix, workers=1, size=10):
     with ThreadPoolExecutor(len(names)) as ex:
-        list(ex.map(lambda n: run_all(lambda b: fn(n, b), batches(todo(items, rows(prefix, n)), size), Path(f"{prefix}_{n}.jsonl"), workers), names))
+        return sum(ex.map(lambda n: run_all(lambda b: fn(n, b), batches(todo(items, rows(prefix, n)), size), Path(f"{prefix}_{n}.jsonl"), workers), names))
 
 
 def rows(prefix, name):

@@ -26,11 +26,10 @@ from .text import norm, quote_in
 RUNS, OUT = ROOT / "data" / "runs", ROOT / "data" / "records"
 P = {n: (ROOT / "trace_labs" / "prompts" / f"{n}_v1.txt").read_text() for n in ("extract", "review", "response")}
 READER, REVIEWER = "google/gemini-3.1-pro-preview", "openai/gpt-5.6-terra"
-SKIP = re.compile(r"live|dots")  # voice-only and product-rollout cards: outside the frontier text and agent model scope
-
-
-def cards(since=""):
-    return [c for c in json.loads(CARDS.read_text()) if not SKIP.search(c["id"]) and (c["date"] or "9") >= since[:len(c["date"]) or None]]
+def cards(since="", lab=""):
+    """In-scope cards only. 'product' marks image, sound, voice and classifier cards, outside the frontier text and agent scope."""
+    return [c for c in json.loads(CARDS.read_text()) if c.get("scope", "frontier") == "frontier"
+            and (not lab or c["lab"] == lab) and (c["date"] or "9") >= since[:len(c["date"]) or None]]
 
 
 def sections(text: str, size: int = 9000):
@@ -58,9 +57,9 @@ def read_section(s: dict, READER=READER, REVIEWER=REVIEWER) -> dict:
             "bad_by": Counter(f["found_by"] for f in rows if f not in good)}
 
 
-def extract(since, readers=(READER, REVIEWER), workers=24):
+def extract(since, readers=(READER, REVIEWER), workers=24, lab=""):
     todo = []
-    for c in cards(since):
+    for c in cards(since, lab):
         f = DIR / f"{c['id']}.txt"
         if not f.exists():  # said out loud, and build() lists it as unread
             print("NOT READ, no text saved:", c["id"], flush=True)
@@ -68,7 +67,7 @@ def extract(since, readers=(READER, REVIEWER), workers=24):
         todo += [{"id": f"{c['id']}#{i}", "card": c["id"], "lab": c["lab"], "date": c["date"], "text": t}
                  for i, t in enumerate(sections(f.read_text()))]
     print(len(todo), "sections", flush=True)
-    run_all(lambda x: read_section(x, *readers), todo, RUNS / "extract.jsonl", workers)
+    return run_all(lambda x: read_section(x, *readers), todo, RUNS / "extract.jsonl", workers)
 
 
 def load(since="", merged=True) -> list[dict]:
@@ -211,7 +210,7 @@ def build():
                      "codes": codes, "domains": sorted(d for d, n in dc.items() if n >= 2) if codes["severity"] == "C1" else [],
                      "action_quote": quote, "votes": {k: v.get(i, {}) for k, v in V.items()}, "human_reviewed": False})
     (OUT / "card_findings.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    (OUT / "card_findings_export.json").write_text(json.dumps([export(r) for r in rows if r["codes"]["tier"] == "A"], indent=1, ensure_ascii=False))
+    (OUT / "card_findings_export.json").write_text(json.dumps([export(r) for r in rows if r["codes"]["tier"] == "A" and ready(r)], indent=1, ensure_ascii=False))
     print(len(rows), "findings;", Counter(r["codes"]["tier"] for r in rows), Counter(r["codes"]["severity"] for r in rows))
 
 
@@ -239,20 +238,29 @@ def build_free(since="2026-08-29", names=("intellect", "particle")):
                               "action_level": {FREE[n]: x and x["action_level"] for n, x in zip(names, r)}},
                     "provisional": True, "human_reviewed": False})
     (OUT / "card_findings.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out))
+    site = [export(r) for r in out if ready(r)]
+    (OUT / "card_findings_export.json").write_text(json.dumps(site, indent=1, ensure_ascii=False))
+    print(f"{len(site)} of {len(out)} findings are fit to publish; the rest need a person (docs/review.html)")
     for who, own in (("outside testers", False), ("labs' own tests", True)):
         rs = [r for r in out if r["own"] == own]
         print(who, len(rs), {k: dict(Counter(r["codes"][k] for r in rs)) for k in ("severity", "tier", "action_level", "fix_tested")},
               "severity splits", sum(r["severity_split"] for r in rs))
 
 
+def ready(r) -> bool:
+    """Fit to publish: both labels settled. A finding the two judges split on is not a finding the site can show."""
+    return r["codes"]["severity"] in ("C1", "C2") and r["codes"]["action_level"] in STATUS
+
+
 def export(r):
-    """The dashboard's finding shape, as in records.export."""
+    """The dashboard's finding shape, as in records.export. Only for findings that pass ready()."""
     return {"id": r["id"], "headline": r["finding"], "developer": r["lab"], "evaluators": [r["institution"]], "published": r["date"],
-            "severity": {"C1": "significant", "C2": "low"}.get(r["codes"]["severity"]), "areas": [AREAS[d] for d in r["domains"]],
-            "models": r["models"], "access": r["access"], "report": {"id": r["card"], "title": r["card"], "url": r["url"]}, "coverage": [],
-            "ai_ratings": r["votes"]["severity"], "history": [], "own": r["own"], "status": STATUS.get(r["codes"]["action_level"]),
+            "severity": {"C1": "significant", "C2": "low"}[r["codes"]["severity"]], "areas": [AREAS[d] for d in r["domains"]],
+            "models": ", ".join(r["models"]) if isinstance(r["models"], list) else r["models"],
+            "access": r["access"], "report": {"id": r["card"], "title": r["card"], "url": r["url"]}, "coverage": [],
+            "ai_ratings": r["votes"]["severity"], "history": [], "own": r["own"], "status": STATUS[r["codes"]["action_level"]],
             "status_date": r["date"], "responded": r["date"], "met_standard": None, "text": r["finding"], "quote": r["quote"],
-            "fix": {"tested": r["codes"]["fix_tested"]}, "human_reviewed": False}
+            "fix": {"tested": r["codes"]["fix_tested"]}, "human_reviewed": bool(r.get("human_reviewed"))}
 
 
 if __name__ == "__main__":

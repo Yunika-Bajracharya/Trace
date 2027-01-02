@@ -88,3 +88,4 @@ def run_all(fn, items, out: Path, workers: int = 16):
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(one, todo))
     print(f"{out.name}: {len(todo)} run, {errors} errors, {len(done)} already done", flush=True)
+    return errors

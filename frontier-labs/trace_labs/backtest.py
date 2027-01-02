@@ -1,11 +1,15 @@
 """Score judges against the study's final human labels. python -m trace_labs.backtest
 
+python -m trace_labs.backtest tier    free judges' A/B/C on the 120 findings, against the study's human tier
+
 The 120 findings are half C1 and half C2 so that both are well measured. The real corpus is 316 C1 to 804 C2,
 so kappa is also given re-weighted to that mix; that is the number to compare with the study."""
 import csv
 import json
 import random
 import sys
+
+from collections import Counter
 
 from .agree import wilson
 from .fetch import ROOT
@@ -28,6 +32,42 @@ def interval(pairs, n=2000):
     by = {c: [p for p in pairs if p[0] == c] for c in W}
     ks = sorted(wkappa([rng.choice(by[c]) for c in W for _ in by[c]]) for _ in range(n))
     return ks[int(n * .025)], ks[int(n * .975)]
+
+
+def human_tier(r: dict) -> str:
+    """The study's own trackability, in our A/B/C words: A trackable, B empirical but not, C not about model behaviour."""
+    return "A" if r["Action Trackable?"] == "yes" else "B" if r["Eval? (trackable)"] == "yes" else "C"
+
+
+def tier_test(names=("intellect", "particle")):
+    """Our tier coding against people's, on findings people have coded. No card passages here, so this tests the
+    tier rules alone; in the pipeline the same judge also sees the card around the quote."""
+    from .agree import kappa
+    from .batch import FREE, MANY, ask, batches
+    from .findings import P
+    from .llm import run_all
+
+    gold = {r["Finding ID"]: r for r in csv.DictReader(open(ROOT / "data" / "gold" / "dataset.csv"))}
+    items = [json.loads(x) for x in open(ROOT / "data" / "gold" / "backtest_120.jsonl")]
+    block = lambda f: (f"Finding ID: {f['id']}\nModel: {f['models']}\nTested by: {f['institution']}\nFinding: {f['finding']}\n"
+                       f"Quote: {f['quote']}\n\nPASSAGES:\n(none supplied: code the tier only, and return \"None\" for action_level)")
+
+    def one(name, b):
+        got = ask(name, P["response"] + MANY, [block(f) for f in b["items"]], [f["id"] for f in b["items"]])
+        return {"id": b["id"], "rows": [{"id": f["id"], "judge": FREE[name], "tier": got[f["id"]].get("tier")} for f in b["items"]]}
+
+    for name in names:
+        out = ROOT / "data" / "runs" / f"tier_{name}.jsonl"
+        run_all(lambda b, n=name: one(n, b), batches(items, 5), out, 2)
+        got = {r["id"]: r["tier"] for x in out.read_text().splitlines() for r in json.loads(x).get("rows", [])}
+        pairs = [(human_tier(gold[i]), t) for i, t in got.items() if t in ("A", "B", "C")]
+        if not pairs:
+            print(f"{name:12} coded 0/{len(items)}: nothing to score, see the errors in {out.name}")
+            continue
+        k = kappa(pairs)
+        print(f"{name:12} coded {len(pairs):3}/{len(items)}  agree {sum(a == b for a, b in pairs):3}  "
+              f"kappa {'n/a' if k is None else f'{k:.2f}'}  people {dict(Counter(a for a, _ in pairs))}  judge {dict(Counter(b for _, b in pairs))}")
+        print(f"             A called B or C: {sum(a == 'A' and b != 'A' for a, b in pairs)} of {sum(a == 'A' for a, _ in pairs)}")
 
 
 def main():
@@ -70,4 +110,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    tier_test(*([tuple(sys.argv[2].split(","))] if len(sys.argv) > 2 else [])) if sys.argv[1:2] == ["tier"] else main()

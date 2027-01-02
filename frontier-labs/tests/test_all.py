@@ -1,6 +1,12 @@
 """python -m unittest discover tests     No network, no model calls, no private pages needed."""
+import contextlib
 import gzip
+import json
+import io
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from trace_labs import fetch
 from trace_labs.agree import kappa, wilson
@@ -146,3 +152,142 @@ class Findings(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Scope(unittest.TestCase):
+    def test_product_cards_are_marked_and_left_out(self):
+        from trace_labs.cards import PRODUCT
+        for slug in ("chatgpt-images-2-6", "sound", "gpt-live-1-2", "csam-image-classifier", "expanding-dots-to-chatgpt-plus"):
+            self.assertTrue(PRODUCT.search(slug), slug)
+        for slug in ("gpt-6-astra", "gpt-ada", "gpt-6-2-cyber", "claude-opus-5-6", "gemini-4-neon"):
+            self.assertFalse(PRODUCT.search(slug), slug)
+
+    def test_cards_filter_by_scope_and_lab(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from trace_labs import findings as F
+        rows = [{"id": "a", "lab": "OpenAI", "date": "2026-09-01", "url": "u", "scope": "frontier"},
+                {"id": "b", "lab": "OpenAI", "date": "2026-09-01", "url": "u", "scope": "product"},
+                {"id": "c", "lab": "Meta", "date": "2026-09-01", "url": "u", "scope": "frontier"},
+                {"id": "d", "lab": "OpenAI", "date": "2026-01-01", "url": "u"}]  # no scope: counted as frontier
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "cards.json"
+            p.write_text(json.dumps(rows))
+            old, F.CARDS = F.CARDS, p
+            try:
+                self.assertEqual([c["id"] for c in F.cards()], ["a", "c", "d"])
+                self.assertEqual([c["id"] for c in F.cards("2026-08-29", "OpenAI")], ["a"])
+            finally:
+                F.CARDS = old
+
+    def test_compute_line_never_guesses(self):
+        from trace_labs.models import over_line
+        self.assertIs(over_line("9.4e+26"), True)
+        self.assertIs(over_line("5e24"), False)
+        self.assertEqual(over_line(""), "unknown")
+
+    def test_human_tier(self):
+        from trace_labs.backtest import human_tier
+        self.assertEqual(human_tier({"Action Trackable?": "yes", "Eval? (trackable)": "yes"}), "A")
+        self.assertEqual(human_tier({"Action Trackable?": "no", "Eval? (trackable)": "yes"}), "B")
+        self.assertEqual(human_tier({"Action Trackable?": "", "Eval? (trackable)": "no"}), "C")
+
+
+class Pipeline(unittest.TestCase):
+    def test_each_step_labels_the_findings_its_file_is_named_for(self):
+        """The outside steps must get outside findings and the own steps own ones: mixing them is silent and wrong."""
+        from trace_labs import pipeline
+        rows = [{"id": "1", "lab": "OpenAI", "own": False}, {"id": "2", "lab": "OpenAI", "own": True}, {"id": "3", "lab": "Meta", "own": False}]
+        with patch("trace_labs.findings.load", lambda since="": rows):
+            self.assertEqual(len(pipeline.LABEL), 4)
+            for name, who, out, _, _ in pipeline.LABEL:
+                self.assertTrue(out.endswith("_" + who) and who in name, name)
+                self.assertEqual([f["id"] for f in pipeline.to_label("OpenAI", "", who)], ["2"] if who == "own" else ["1"], name)
+
+    def run_with(self, find, errors=0):
+        """One run with every outside call replaced. Returns what each step was given, and the number of problems."""
+        from trace_labs import pipeline
+        cards, seen = [], {}
+        finding = {"id": "1", "lab": "OpenAI", "own": False}
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ", {"TRACE_LLM_KEY": "x"}), \
+                patch("trace_labs.findings.OUT", Path(d)), patch("trace_labs.findings.cards", lambda since="", lab="": list(cards)), \
+                patch("trace_labs.findings.load", lambda since="": [finding] if "read" in seen else []), \
+                patch("trace_labs.findings.extract", lambda since, r, w, lab: seen.update(read=(len(cards), lab))), \
+                patch("trace_labs.findings.build_free", lambda since: None), \
+                patch.object(pipeline, "missing_text", lambda c: []), patch.object(pipeline, "find", lambda lab: find(cards)), \
+                patch.object(pipeline, "download", lambda c: seen.update(download=len(c)) or []), \
+                patch.object(pipeline, "run_free", lambda j, n, fs, out, w, s: seen.update({out.name: len(fs)}) or errors), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return seen, pipeline.run("OpenAI")
+
+    def test_a_new_card_is_read_and_labelled_in_the_same_run(self):
+        seen, problems = self.run_with(lambda cards: cards.append({"id": "new"}))
+        self.assertEqual((seen["download"], seen["read"], seen["fsev_outside"], seen["fresp_outside"], problems), (1, (1, "OpenAI"), 1, 1, 0))
+
+    def test_failures_are_counted_and_do_not_stop_the_run(self):
+        def broken(cards):
+            raise SystemExit("index not readable")
+        seen, problems = self.run_with(broken, errors=3)
+        self.assertEqual(problems, 5)  # the find step and the four labelling steps
+        self.assertIn("read", seen)
+
+
+class Review(unittest.TestCase):
+    """The human review step: a person's call sticks, and two people disagreeing keeps the finding open."""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.addCleanup(self.d.cleanup)
+        out = Path(self.d.name)
+        rows = [{"id": "A", "card": "c", "lab": "OpenAI", "url": "u", "institution": "UK AISI", "own": False,
+                 "models": ["M"], "finding": "f", "quote": "q", "date": "2026-09-01", "area": "Cyber",
+                 "codes": {"severity": "C1", "tier": "A", "action_level": "split", "fix_tested": "not_stated"},
+                 "severity_split": True, "votes": {"severity": {"a:free": "C1", "b:free": "C2"},
+                                                   "action_level": {"a:free": "None", "b:free": "Partial"}},
+                 "provisional": True, "human_reviewed": False}]
+        (out / "card_findings.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        self.patches = [patch("trace_labs.review.OUT", out), patch("trace_labs.review.RECORDS", out / "card_findings.jsonl"),
+                        patch("trace_labs.review.DECISIONS", out / "human_review.jsonl")]
+        for p in self.patches:
+            p.start()
+            self.addCleanup(p.stop)
+        self.out = out
+
+    def file(self, who, **fields):
+        p = self.out / f"{who}.json"
+        p.write_text(json.dumps({"by": who, "decisions": [{"id": "A", "field": k, "value": v, "by": who} for k, v in fields.items()]}))
+        return str(p)
+
+    def test_both_fields_of_a_finding_are_flagged(self):
+        from trace_labs import review
+        self.assertEqual([(r["id"], r["field"]) for r in review.pending()], [("A", "severity"), ("A", "action_level")])
+
+    def test_one_persons_call_is_used_and_leaves_the_queue(self):
+        from trace_labs import review
+        with contextlib.redirect_stdout(io.StringIO()):
+            review.apply([self.file("ana", severity="C2", action_level="Partial")])
+        r = review.load()[0]
+        self.assertEqual((r["codes"]["severity"], r["codes"]["action_level"]), ("C2", "Partial"))
+        self.assertTrue(r["human_reviewed"])
+        self.assertFalse(r["severity_split"])
+        self.assertEqual(review.pending(), [])
+
+    def test_two_people_disagreeing_keeps_it_open(self):
+        from trace_labs import review
+        with contextlib.redirect_stdout(io.StringIO()):
+            review.apply([self.file("ana", severity="C2"), self.file("bo", severity="C1")])
+        r = review.load()[0]
+        self.assertFalse(r["human_reviewed"])
+        self.assertEqual(r["human"]["severity"]["by"], ["ana", "bo"])
+        self.assertFalse(r["human"]["severity"]["agreed"])
+        self.assertEqual(r["codes"]["severity"], "C1")  # the model label is left as it was, not overwritten
+
+    def test_a_decision_on_a_finding_we_do_not_have_is_refused(self):
+        from trace_labs import review
+        p = self.out / "bad.json"
+        p.write_text(json.dumps({"by": "ana", "decisions": [{"id": "NOPE", "field": "severity", "value": "C1", "by": "ana"}]}))
+        with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
+            review.apply([str(p)])
+

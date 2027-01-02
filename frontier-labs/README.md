@@ -8,7 +8,47 @@ the frontier-lab scope in Kunal's Run1 note: OpenAI, Anthropic, Google DeepMind,
 
 **Status: draft. No label here has been checked by a person yet.** `human_reviewed` is false on every record.
 
-## What is in it (28 Dec 2026)
+## One command per lab
+
+```bash
+set -a; . ./.env; set +a
+python3 -m trace_labs.pipeline OpenAI --dry      # say what each step would do, call nothing
+python3 -m trace_labs.pipeline OpenAI            # find new cards, read them, label them, write the records
+python3 -m trace_labs.pipeline OpenAI 2026-01-01 # the whole of Run1's year instead of since the study's cutoff
+```
+
+Free models only, so nothing can be charged. Every step resumes, so a second run does no new work, and a step that
+fails is reported while the rest still run. It ends by writing `data/records/needs_a_person_<lab>.json`: the findings
+the two judges disagree on, anything unlabelled, and any card that could not be read.
+
+Another lab needs its own entry in `INDEX` in `trace_labs/cards.py` (where that lab lists its cards, and the pattern
+for the title, date and link). Everything after that step is already shared.
+
+`python3 -m trace_labs.cards find OpenAI` on its own compares the lab's own index with `config/cards.json` and adds what
+is missing. New cards arrive unread, with `scope` guessed: `frontier` for text and agent models, `product` for image,
+sound, voice and classifier cards, which are listed for coverage but left out of the dataset. Check that guess.
+
+## The review step
+
+A run ends by writing `docs/review.html`: every finding the two judges could not settle, in one queue, with the
+finding, its quote, the source link and what each judge said. A person decides, clicks download, and:
+
+```bash
+python3 -m trace_labs.review apply ~/Downloads/review_HT.json   # one or more people's files
+python3 -m trace_labs.review status                             # how much is settled, and whether two people agreed
+```
+
+A decision is kept with the name of whoever made it, in `data/records/human_review.jsonl`. Where two people answer
+the same finding differently, both are kept, the finding stays open and `status` lists it: nothing silently
+overwrites a person's call. Only findings whose labels are settled reach `data/records/card_findings_export.json`,
+which is the file the dashboard can load.
+
+`python3 -m trace_labs.models build` writes `config/models.json`: every model these five labs released in 2026, with
+country, release date and whether training compute is above the 10^25 FLOPs line in Kunal's Run1 note. Compute comes
+from Epoch AI's public table with its own confidence rating, and is `"unknown"` when no public figure exists, which is
+the usual case. We never estimate it.
+
+## What is in it (2 Jan 2027)
 
 | Part | What it does | Result so far |
 |---|---|---|
@@ -20,6 +60,8 @@ the frontier-lab scope in Kunal's Run1 note: OpenAI, Anthropic, Google DeepMind,
 | Did the lab act on it? | Two free models, then a second read of every claimed action | For the 62 outside findings about OpenAI, Google, Meta and SpaceXAI: 1 fix, 4 plans. 14 claims by Anthropic not checked yet. See `data/records/action_check.json` |
 | New responses | Did the labs' later cards answer the study's 99 unanswered findings about them? | 1 clear, 1 likely, 9 weak matches on topic only. Only system cards and safety reports were searched |
 | Collector, revision check, promise tracing | Reads the labs' pages, compares archived copies, looks for later proof of a promised fix | See `data/records/revisions.json` and `promises.json` |
+| Trackability (A/B/C) from free models | Three free judges against the study's human labels on 120 findings | **Fails.** Intellect-4 kappa 0.43, GLM-5.3 0.45, Particle-1 0.53, all below our 0.60 mark. A/B/C stays provisional and out of any headline |
+| Fit to publish | Findings whose severity and response level are both settled | 167 of 925. The other 758 are in the review queue |
 
 ## Run it
 

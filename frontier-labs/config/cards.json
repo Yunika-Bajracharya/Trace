@@ -3,366 +3,475 @@
   "id": "gpt-6-astra",
   "lab": "OpenAI",
   "date": "2026-09-03",
-  "url": "https://deploymentsafety.openai.com/gpt-6-astra/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-1-sol",
   "lab": "OpenAI",
   "date": "2026-09-29",
-  "url": "https://deploymentsafety.openai.com/gpt-6-1-sol/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-1-sol/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-october",
   "lab": "OpenAI",
   "date": "2026-10-07",
-  "url": "https://deploymentsafety.openai.com/gpt-6-october/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-october/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-live-1-1",
   "lab": "OpenAI",
   "date": "2026-10-15",
-  "url": "https://deploymentsafety.openai.com/gpt-live-1-1/"
+  "url": "https://deploymentsafety.openai.com/gpt-live-1-1/",
+  "scope": "product"
  },
  {
   "id": "gpt-6-1-terra",
   "lab": "OpenAI",
   "date": "2026-10-26",
-  "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-luna-october-28-2026-addendum",
   "lab": "OpenAI",
   "date": "2026-10-29",
-  "url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-cyber",
   "lab": "OpenAI",
   "date": "2026-11-05",
-  "url": "https://deploymentsafety.openai.com/gpt-6-cyber/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-cyber/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-2-astra-sol",
   "lab": "OpenAI",
   "date": "2026-11-17",
-  "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-2-chatgpt",
   "lab": "OpenAI",
   "date": "2026-11-23",
-  "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/",
+  "scope": "frontier"
  },
  {
   "id": "expanding-dots-to-chatgpt-plus",
   "lab": "OpenAI",
   "date": "2026-12-02",
-  "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus/"
+  "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus/",
+  "scope": "product"
  },
  {
   "id": "gpt-6-3-astra",
   "lab": "OpenAI",
   "date": "2026-12-11",
-  "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-live-1-2",
   "lab": "OpenAI",
   "date": "2026-12-18",
-  "url": "https://deploymentsafety.openai.com/gpt-live-1-2/"
+  "url": "https://deploymentsafety.openai.com/gpt-live-1-2/",
+  "scope": "product"
  },
  {
   "id": "gpt-ada",
   "lab": "OpenAI",
   "date": "2026-12-21",
-  "url": "https://deploymentsafety.openai.com/gpt-ada/"
+  "url": "https://deploymentsafety.openai.com/gpt-ada/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-6-2-cyber",
   "lab": "OpenAI",
   "date": "2026-12-21",
-  "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber/"
+  "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber/",
+  "scope": "frontier"
  },
  {
   "id": "claude-opus-5-5",
   "lab": "Anthropic",
   "date": "2026-09",
-  "url": "https://www.anthropic.com/claude-opus-5-5-system-card"
+  "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-sonnet-5-5",
   "lab": "Anthropic",
   "date": "2026-09",
-  "url": "https://www.anthropic.com/claude-sonnet-5-5-system-card"
+  "url": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-fable-5-1",
   "lab": "Anthropic",
   "date": "2026-09",
-  "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card"
+  "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-haiku-5-5",
   "lab": "Anthropic",
   "date": "2026-10",
-  "url": "https://www.anthropic.com/claude-haiku-5-5-system-card"
+  "url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-fable-5-2",
   "lab": "Anthropic",
   "date": "2026-11",
-  "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
+  "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-opus-5-6",
   "lab": "Anthropic",
   "date": "2026-12",
-  "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+  "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+  "scope": "frontier"
  },
  {
   "id": "gemini-4",
   "lab": "Google DeepMind",
   "date": "2026-10-13",
-  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-4-carbon",
   "lab": "Google DeepMind",
   "date": "2026-11",
-  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-4-hydrogen",
   "lab": "Google DeepMind",
   "date": "2026-11-12",
-  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-4-neon",
   "lab": "Google DeepMind",
   "date": "2026-11-18",
-  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-helium",
   "lab": "Google DeepMind",
   "date": "2026-12-18",
-  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-8-flash",
   "lab": "Google DeepMind",
   "date": "2026-09-02",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "grok-4-7",
   "lab": "SpaceXAI",
   "date": "2026-09-21",
-  "url": "https://x.ai/safety/model-cards/grok-4-7"
+  "url": "https://x.ai/safety/model-cards/grok-4-7",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-3-codex",
   "lab": "OpenAI",
   "date": "2026-02-05",
-  "url": "https://deploymentsafety.openai.com/gpt-5-3-codex/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-3-codex/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-3-instant",
   "lab": "OpenAI",
   "date": "2026-03-02",
-  "url": "https://deploymentsafety.openai.com/gpt-5-3-instant/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-3-instant/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-4-thinking",
   "lab": "OpenAI",
   "date": "2026-03-05",
-  "url": "https://deploymentsafety.openai.com/gpt-5-4-thinking/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-4-thinking/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-5",
   "lab": "OpenAI",
   "date": "2026-04-23",
-  "url": "https://deploymentsafety.openai.com/gpt-5-5/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-5/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-5-instant",
   "lab": "OpenAI",
   "date": "2026-05-05",
-  "url": "https://deploymentsafety.openai.com/gpt-5-5-instant/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-5-instant/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-rosalind-5-5",
   "lab": "OpenAI",
   "date": "2026-06-03",
-  "url": "https://deploymentsafety.openai.com/gpt-rosalind-5-5/"
+  "url": "https://deploymentsafety.openai.com/gpt-rosalind-5-5/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-6-preview",
   "lab": "OpenAI",
   "date": "2026-06-26",
-  "url": "https://deploymentsafety.openai.com/gpt-5-6-preview/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-6-preview/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-6",
   "lab": "OpenAI",
   "date": "2026-07-09",
-  "url": "https://deploymentsafety.openai.com/gpt-5-6/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-6/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-5-6-august-update",
   "lab": "OpenAI",
   "date": "2026-08-06",
-  "url": "https://deploymentsafety.openai.com/gpt-5-6-august-update/"
+  "url": "https://deploymentsafety.openai.com/gpt-5-6-august-update/",
+  "scope": "frontier"
  },
  {
   "id": "gpt-rosalind-6",
   "lab": "OpenAI",
   "date": "2026-10-30",
-  "url": "https://deploymentsafety.openai.com/gpt-rosalind-6/"
+  "url": "https://deploymentsafety.openai.com/gpt-rosalind-6/",
+  "scope": "frontier"
  },
  {
   "id": "claude-opus-4-6",
   "lab": "Anthropic",
   "date": "2026-02",
-  "url": "https://anthropic.com/claude-opus-4-6-system-card"
+  "url": "https://anthropic.com/claude-opus-4-6-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-sonnet-4-6",
   "lab": "Anthropic",
   "date": "2026-02",
-  "url": "https://anthropic.com/claude-sonnet-4-6-system-card"
+  "url": "https://anthropic.com/claude-sonnet-4-6-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-mythos-preview",
   "lab": "Anthropic",
   "date": "2026-04",
-  "url": "https://www.anthropic.com/claude-mythos-preview-system-card"
+  "url": "https://www.anthropic.com/claude-mythos-preview-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-opus-4-7",
   "lab": "Anthropic",
   "date": "2026-04",
-  "url": "https://anthropic.com/claude-opus-4-7-system-card"
+  "url": "https://anthropic.com/claude-opus-4-7-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-opus-4-8",
   "lab": "Anthropic",
   "date": "2026-05",
-  "url": "https://anthropic.com/claude-opus-4-8-system-card"
+  "url": "https://anthropic.com/claude-opus-4-8-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-fable-5-mythos-5",
   "lab": "Anthropic",
   "date": "2026-06",
-  "url": "https://anthropic.com/claude-fable-5-mythos-5-system-card"
+  "url": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-sonnet-5",
   "lab": "Anthropic",
   "date": "2026-06",
-  "url": "https://anthropic.com/claude-sonnet-5-system-card"
+  "url": "https://anthropic.com/claude-sonnet-5-system-card",
+  "scope": "frontier"
  },
  {
   "id": "claude-opus-5",
   "lab": "Anthropic",
   "date": "2026-07",
-  "url": "https://anthropic.com/claude-opus-5-system-card"
+  "url": "https://anthropic.com/claude-opus-5-system-card",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-1-pro",
   "lab": "Google DeepMind",
   "date": "2026-02-19",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-1-flash-lite",
   "lab": "Google DeepMind",
   "date": "2026-03-03",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Flash-Lite-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Flash-Lite-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-5-flash",
   "lab": "Google DeepMind",
   "date": "2026-05-19",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-5-flash-lite",
   "lab": "Google DeepMind",
   "date": "2026-07-21",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Lite-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Lite-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-6-flash",
   "lab": "Google DeepMind",
   "date": "2026-07-21",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-6-Flash-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-6-Flash-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-7-flash",
   "lab": "Google DeepMind",
   "date": "2026-08-13",
-  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-7-Flash-Model-Card.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-7-Flash-Model-Card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "gemini-3-7-flash-fsf",
   "lab": "Google DeepMind",
   "date": "2026-08-13",
-  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf"
+  "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf",
+  "scope": "frontier"
  },
  {
   "id": "muse-spark",
   "lab": "Meta",
   "date": "2026-05-26",
-  "url": "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/"
+  "url": "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/",
+  "scope": "frontier"
  },
  {
   "id": "muse-spark-contemplating",
   "lab": "Meta",
   "date": "2026-06-03",
-  "url": "https://ai.meta.com/static-resource/muse-spark-contemplating-safety-and-preparedness-report/"
+  "url": "https://ai.meta.com/static-resource/muse-spark-contemplating-safety-and-preparedness-report/",
+  "scope": "frontier"
  },
  {
   "id": "muse-spark-1-1",
   "lab": "Meta",
   "date": "2026-07-09",
-  "url": "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report"
+  "url": "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report",
+  "scope": "frontier"
  },
  {
   "id": "muse-spark-open",
   "lab": "Meta",
   "date": "2026-12-09",
-  "url": "https://research.meta.ai/static/muse-spark-open-evaluation-report"
+  "url": "https://research.meta.ai/static/muse-spark-open-evaluation-report",
+  "scope": "frontier"
  },
  {
   "id": "muse-spark-1-3",
   "lab": "Meta",
   "date": "2026-10-23",
-  "url": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report/"
+  "url": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report/",
+  "scope": "frontier"
  },
  {
   "id": "muse-wonder",
   "lab": "Meta",
   "date": "2026-10-12",
-  "url": "https://research.meta.ai/static/muse-wonder-model-card"
+  "url": "https://research.meta.ai/static/muse-wonder-model-card",
+  "scope": "frontier"
  },
  {
   "id": "grok-4-20",
   "lab": "SpaceXAI",
   "date": "2026-04-07",
-  "url": "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
+  "url": "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf",
+  "scope": "frontier"
  },
  {
   "id": "grok-4-5",
   "lab": "SpaceXAI",
   "date": "2026-07-14",
-  "url": "https://media.x.ai/v1/website/4p5-5184fdf9.pdf"
+  "url": "https://media.x.ai/v1/website/4p5-5184fdf9.pdf",
+  "scope": "frontier"
  },
  {
   "id": "grok-4-6",
   "lab": "SpaceXAI",
   "date": "2026-08-12",
-  "url": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
+  "url": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf",
+  "scope": "frontier"
+ },
+ {
+  "id": "chatgpt-images-2-0",
+  "lab": "OpenAI",
+  "date": "2026-04-21",
+  "url": "https://deploymentsafety.openai.com/chatgpt-images-2-0/",
+  "title": "ChatGPT Images 2.0 System Card",
+  "scope": "product"
+ },
+ {
+  "id": "gpt-live",
+  "lab": "OpenAI",
+  "date": "2026-07-08",
+  "url": "https://deploymentsafety.openai.com/gpt-live/",
+  "title": "GPT-Live System Card",
+  "scope": "product"
+ },
+ {
+  "id": "chatgpt-images-2-5",
+  "lab": "OpenAI",
+  "date": "2026-09-08",
+  "url": "https://deploymentsafety.openai.com/chatgpt-images-2-5/",
+  "title": "ChatGPT Images 2.5 System Card",
+  "scope": "product"
+ },
+ {
+  "id": "chatgpt-images-2-6",
+  "lab": "OpenAI",
+  "date": "2026-11-04",
+  "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/",
+  "title": "ChatGPT Images 2.6 System Card",
+  "scope": "product"
+ },
+ {
+  "id": "csam-image-classifier",
+  "lab": "OpenAI",
+  "date": "2026-11-16",
+  "url": "https://deploymentsafety.openai.com/csam-image-classifier/",
+  "title": "OpenAI CSAM Image Classifier Model Card",
+  "scope": "product"
+ },
+ {
+  "id": "sound",
+  "lab": "OpenAI",
+  "date": "2026-12-23",
+  "url": "https://deploymentsafety.openai.com/sound/",
+  "title": "Sound System Card",
+  "scope": "product"
  }
 ]
