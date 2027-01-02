@@ -31,16 +31,19 @@ def decisions() -> list[dict]:
 
 def pending(lab: str = "") -> list[dict]:
     """Everything a model cannot settle: the two judges split, or neither judged it. Already-decided ones drop out."""
-    done = {(d["id"], d["field"]) for d in decisions()}
+    said = {}
+    for d in decisions():
+        said.setdefault((d["id"], d["field"]), []).append(d)
     out = []
     for r in load():
         if lab and r["lab"] != lab:
             continue
         for field in ("severity", "action_level"):
             value, votes = r["codes"][field], r["votes"].get(field, {})
-            if value not in ("split", "not_labelled") and not (field == "severity" and r.get("severity_split")):
+            got = said.get((r["id"], field), [])
+            if got and final(got):
                 continue
-            if (r["id"], field) in done:
+            if not got and value not in ("split", "not_labelled") and not (field == "severity" and r.get("severity_split")):
                 continue
             out.append({"id": r["id"], "field": field, "lab": r["lab"], "card": r["card"], "url": r["url"],
                         "institution": r["institution"], "own": r["own"], "models": r["models"],
@@ -177,6 +180,11 @@ def settled(by_field: dict) -> tuple[str, list[str], bool]:
     return (next(iter(values)) if len(values) == 1 else "split", people, len(values) == 1)
 
 
+def final(got: list[dict]) -> bool:
+    """The study's rule: two people, same answer. One person's answer is used but stays provisional."""
+    return len({d["by"] for d in got}) >= 2 and len({d["value"] for d in got}) == 1
+
+
 def write_back():
     """Put human decisions into the records. Model labels are kept beside them, never replaced silently."""
     by = {}
@@ -190,7 +198,7 @@ def write_back():
             if not got:
                 continue
             value, people, agreed = settled(got)
-            human[field] = {"value": value, "by": people, "agreed": agreed}
+            human[field] = {"value": value, "by": people, "agreed": agreed, "final": final(got)}
             if agreed:
                 r["codes"][field] = value
                 if field == "severity":
@@ -198,10 +206,12 @@ def write_back():
         if human:
             changed += 1
             r["human"] = human
-            r["human_reviewed"] = all(v["agreed"] for v in human.values())
+            r["human_reviewed"] = all(v["final"] for v in human.values()) and not any(r["codes"][f] in ("split", "not_labelled") for f in ("severity", "action_level"))
             r["provisional"] = not r["human_reviewed"]
         rows.append(r)
     RECORDS.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    from .findings import export, ready
+    (OUT / "card_findings_export.json").write_text(json.dumps([export(r) for r in rows if ready(r)], indent=1, ensure_ascii=False))
     print(f"{changed} findings now carry a person's decision")
 
 
@@ -211,7 +221,7 @@ def status():
     people = Counter(x["by"] for x in d)
     both = {k: v for k, v in Counter((x["id"], x["field"]) for x in d).items() if v > 1}
     agree = sum(len({x["value"] for x in d if (x["id"], x["field"]) == k}) == 1 for k in both)
-    print(f"{len(rows)} findings, {sum(r.get('human_reviewed') for r in rows)} checked by a person, {len(pending())} still waiting")
+    print(f"{len(rows)} findings, {sum(r.get('human_reviewed') for r in rows)} settled by two people, {len(pending())} still waiting")
     print("decisions by:", dict(people) or "nobody yet")
     if both:
         print(f"two people answered {len(both)}; they agreed on {agree} ({agree / len(both):.0%})")

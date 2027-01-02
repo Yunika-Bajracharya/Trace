@@ -241,7 +241,7 @@ class Review(unittest.TestCase):
         self.d = tempfile.TemporaryDirectory()
         self.addCleanup(self.d.cleanup)
         out = Path(self.d.name)
-        rows = [{"id": "A", "card": "c", "lab": "OpenAI", "url": "u", "institution": "UK AISI", "own": False,
+        rows = [{"id": "A", "card": "c", "lab": "OpenAI", "url": "u", "institution": "UK AISI", "own": False, "access": "", "domains": [],
                  "models": ["M"], "finding": "f", "quote": "q", "date": "2026-09-01", "area": "Cyber",
                  "codes": {"severity": "C1", "tier": "A", "action_level": "split", "fix_tested": "not_stated"},
                  "severity_split": True, "votes": {"severity": {"a:free": "C1", "b:free": "C2"},
@@ -264,14 +264,15 @@ class Review(unittest.TestCase):
         from trace_labs import review
         self.assertEqual([(r["id"], r["field"]) for r in review.pending()], [("A", "severity"), ("A", "action_level")])
 
-    def test_one_persons_call_is_used_and_leaves_the_queue(self):
+    def test_one_person_is_used_but_two_must_agree_to_settle(self):
         from trace_labs import review
         with contextlib.redirect_stdout(io.StringIO()):
             review.apply([self.file("ana", severity="C2", action_level="Partial")])
-        r = review.load()[0]
-        self.assertEqual((r["codes"]["severity"], r["codes"]["action_level"]), ("C2", "Partial"))
-        self.assertTrue(r["human_reviewed"])
-        self.assertFalse(r["severity_split"])
+            r = review.load()[0]
+            self.assertEqual((r["codes"]["severity"], r["codes"]["action_level"], r["human_reviewed"]), ("C2", "Partial", False))
+            self.assertEqual(len(review.pending()), 2)  # still waiting for the second person
+            review.apply([self.file("bo", severity="C2", action_level="Partial")])
+        self.assertTrue(review.load()[0]["human_reviewed"])
         self.assertEqual(review.pending(), [])
 
     def test_two_people_disagreeing_keeps_it_open(self):

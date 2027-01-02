@@ -241,6 +241,9 @@ def build_free(since="2026-08-29", names=("intellect", "particle")):
     site = [export(r) for r in out if ready(r)]
     (OUT / "card_findings_export.json").write_text(json.dumps(site, indent=1, ensure_ascii=False))
     print(f"{len(site)} of {len(out)} findings are fit to publish; the rest need a person (docs/review.html)")
+    from .review import decisions, write_back
+    if OUT == ROOT / "data" / "records" and decisions():  # people's answers go back on top, or a rerun would wipe them
+        write_back()
     for who, own in (("outside testers", False), ("labs' own tests", True)):
         rs = [r for r in out if r["own"] == own]
         print(who, len(rs), {k: dict(Counter(r["codes"][k] for r in rs)) for k in ("severity", "tier", "action_level", "fix_tested")},
@@ -259,7 +262,7 @@ def export(r):
             "models": ", ".join(r["models"]) if isinstance(r["models"], list) else r["models"],
             "access": r["access"], "report": {"id": r["card"], "title": r["card"], "url": r["url"]}, "coverage": [],
             "ai_ratings": r["votes"]["severity"], "history": [], "own": r["own"], "status": STATUS[r["codes"]["action_level"]],
-            "status_date": r["date"], "responded": r["date"], "met_standard": None, "text": r["finding"], "quote": r["quote"],
+            "status_date": r["date"], "responded": None if r["codes"]["action_level"] == "None" else r["date"], "met_standard": None, "text": r["finding"], "quote": r["quote"],
             "fix": {"tested": r["codes"]["fix_tested"]}, "human_reviewed": bool(r.get("human_reviewed"))}
 
 

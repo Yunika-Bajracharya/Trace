@@ -38,7 +38,9 @@ python3 -m trace_labs.review apply ~/Downloads/review_HT.json   # one or more pe
 python3 -m trace_labs.review status                             # how much is settled, and whether two people agreed
 ```
 
-A decision is kept with the name of whoever made it, in `data/records/human_review.jsonl`. Where two people answer
+A decision is kept with the name of whoever made it, in `data/records/human_review.jsonl`. A label
+is final only when two people give the same answer; one person's answer is used but stays provisional, and a rerun
+of the pipeline keeps it. Where two people answer
 the same finding differently, both are kept, the finding stays open and `status` lists it: nothing silently
 overwrites a person's call. Only findings whose labels are settled reach `data/records/card_findings_export.json`,
 which is the file the dashboard can load.
