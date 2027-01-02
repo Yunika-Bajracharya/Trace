@@ -14,36 +14,53 @@ the frontier-lab scope in Kunal's Run1 note: OpenAI, Anthropic, Google DeepMind,
 set -a; . ./.env; set +a
 python3 -m trace_labs.pipeline OpenAI --dry      # say what each step would do, call nothing
 python3 -m trace_labs.pipeline OpenAI            # find new cards, read them, label them, write the records
-python3 -m trace_labs.pipeline OpenAI 2026-01-01 # the whole of Run1's year instead of since the study's cutoff
+python3 -m trace_labs.pipeline Anthropic         # the same for another lab
+python3 -m trace_labs.pipeline OpenAI 2026-08-29 # only since the study's cutoff, instead of all of 2026
 ```
 
 Free models only, so nothing can be charged. Every step resumes, so a second run does no new work, and a step that
 fails is reported while the rest still run. It ends by writing `data/records/needs_a_person_<lab>.json`: the findings
 the two judges disagree on, anything unlabelled, and any card that could not be read.
 
-Another lab needs its own entry in `INDEX` in `trace_labs/cards.py` (where that lab lists its cards, and the pattern
-for the title, date and link). Everything after that step is already shared.
+Another lab needs its own entry in `INDEX` in `trace_labs/cards.py`: the page where it lists its cards, and one
+pattern with named groups for the title, date and link. OpenAI and Anthropic are there. A date may be
+`2026-09-03` or `September 2026`, and a link may be a slug or a full address, so most labs need nothing else.
+Everything after that step is already shared.
 
 `python3 -m trace_labs.cards find OpenAI` on its own compares the lab's own index with `config/cards.json` and adds what
 is missing. New cards arrive unread, with `scope` guessed: `frontier` for text and agent models, `product` for image,
 sound, voice and classifier cards, which are listed for coverage but left out of the dataset. Check that guess.
 
-## The review step
+## Looking for a response in later documents
 
-A run ends by writing `docs/review.html`: every finding the two judges could not settle, in one queue, with the
-finding, its quote, the source link and what each judge said. A person decides, clicks download, and:
+A lab can answer a finding in a document it publishes later, not only in the card that reported it. For each
+finding by an outside tester, this searches everything that lab published **after** that card, ranks the
+passages, and has two judges read the best ones:
 
 ```bash
-python3 -m trace_labs.review apply ~/Downloads/review_HT.json   # one or more people's files
-python3 -m trace_labs.review status                             # how much is settled, and whether two people agreed
+python3 -m trace_labs.trace later OpenAI      # one lab at a time, or let the pipeline do it
+python3 -m trace_labs.trace later-build       # -> data/records/later_responses.json
 ```
 
-A decision is kept with the name of whoever made it, in `data/records/human_review.jsonl`. A label
-is final only when two people give the same answer; one person's answer is used but stays provisional, and a rerun
-of the pipeline keeps it. Where two people answer
-the same finding differently, both are kept, the finding stays open and `status` lists it: nothing silently
-overwrites a person's call. Only findings whose labels are settled reach `data/records/card_findings_export.json`,
-which is the file the dashboard can load.
+The pipeline runs both as its last step, so a response the lab published later becomes the finding's
+action level in `card_findings.jsonl` and on the dashboard, dated by the document it was found in.
+
+The date limit matters: without it a finding matches its own card and looks as though the lab answered itself.
+Only the labs' own cards are searched, so "None" means none found there, never none anywhere. A finding is
+searched again whenever the lab publishes another card, because its search id carries the newest document read.
+
+## Deciding what a model cannot
+
+The pipeline never guesses. Where the two judges disagree, the label is `split` and the finding is listed in
+`data/records/needs_a_person_<lab>.json`. `trace_labs/review.py` builds a page for working through that list
+(`review make`, then `review apply FILE`), but it is not part of the pipeline and no label has been through it.
+
+## Running it every day
+
+`automation/trace-daily.yml` is a GitHub Actions workflow: one run a day, one job per lab, free models only, and
+it commits whatever changed back to this branch. It is not switched on. The file says what has to happen first:
+the OpenRouter key added as a repository secret, and the file copied to `.github/workflows/` on the default
+branch, because GitHub only runs scheduled workflows from there.
 
 `python3 -m trace_labs.models build` writes `config/models.json`: every model these five labs released in 2026, with
 country, release date and whether training compute is above the 10^25 FLOPs line in Kunal's Run1 note. Compute comes
@@ -115,7 +132,8 @@ To label by hand without seeing any model vote, open `docs/label_new.html` in a 
 - Only OpenAI publishes a report series like this. Being in this data is a sign of openness, not of being worse.
 - "Not stated" means not stated on the report page. The lab may have done it, or said it elsewhere.
 - The 925 findings were pulled out because they looked safety-relevant, so their share of significant ones cannot be compared with the study's.
-- A lab response was looked for only in the card that reported the finding.
+- The records here still show only responses found in the card that reported the finding. The search of later cards is built but has not finished a full run.
+- The dashboard does not read `card_findings_export.json` yet.
 - Severity of the 29 reports comes from three companies' models. The other fields on the 29 reports (fix, tested, how found) still come from two Claude models.
 - The earliest archived copies date from 21 Nov 2026, so earlier edits cannot be seen.
 - Page text belongs to the labs and stays in `data/private`, which git ignores. Only short quotes are published.

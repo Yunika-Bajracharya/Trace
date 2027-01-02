@@ -219,18 +219,31 @@ def pair(a, b, either=None):
     return a if a == b else either if either and either in (a, b) else "split"
 
 
-def build_free(since="2026-08-29", names=("intellect", "particle")):
+def later_responses() -> dict:
+    """id -> the response trace.later_build found in a document published after the card. Agreed levels only."""
+    p = OUT / "later_responses.json"
+    rows = json.loads(p.read_text()) if p.exists() else []
+    return {r["id"]: r for r in rows if r["action_level"] in STATUS and r["action_level"] != "None"}
+
+
+def build_free(since="2026-01-01", names=("intellect", "particle")):
     """Provisional labels from two free judges -> data/records/card_findings.jsonl. A finding both have not judged stays 'not_labelled'."""
     from .batch import FREE, rows as got
     v = {(k, n): {**got(RUNS / f"{k}_outside", n), **got(RUNS / f"{k}_own", n)} for k in ("fsev", "fresp") for n in names}
-    out = []
+    late, out = later_responses(), []
     for f in load(since):
         s, r = ([v[k, n].get(f["id"]) for n in names] for k in ("fsev", "fresp"))
         codes = {"severity": pair(s[0]["severity"], s[1]["severity"], "C1") if all(s) else "not_labelled"}
         for k in ("tier", "action_level", "fix_tested"):
             codes[k] = pair(r[0][k], r[1][k]) if all(r) else "not_labelled"
         c1 = [x for x in s if x and x["severity"] == "C1"]
+        # A finding the card leaves unanswered can still be answered in a document the lab published later.
+        # The evidence for it is in later_responses.json, not in this card, so action_quote stays empty.
+        answered_later = late.get(f["id"]) if codes["action_level"] == "None" else None
+        if answered_later:
+            codes["action_level"] = answered_later["action_level"]
         out.append({**{k: f[k] for k in ("id", "card", "lab", "date", "url", "finding", "quote", "models", "area", "institution", "own", "access", "found_by", "also")},
+                    "answered_later": answered_later and {k: answered_later[k] for k in ("response_date", "searched_to", "votes")},
                     "codes": codes, "domains": sorted(set.intersection(*(set(x["domains"]) for x in c1))) if c1 else [],
                     "severity_split": all(s) and s[0]["severity"] != s[1]["severity"],
                     "action_quote": next((x["action_quote"] for x in r if x and x["action_level"] == codes["action_level"] and x["action_quote"]), ""),
@@ -257,12 +270,14 @@ def ready(r) -> bool:
 
 def export(r):
     """The dashboard's finding shape, as in records.export. Only for findings that pass ready()."""
+    # A response found in a later document is dated by that document, not by the card the finding came from.
+    when = (r.get("answered_later") or {}).get("response_date") or r["date"]
     return {"id": r["id"], "headline": r["finding"], "developer": r["lab"], "evaluators": [r["institution"]], "published": r["date"],
             "severity": {"C1": "significant", "C2": "low"}[r["codes"]["severity"]], "areas": [AREAS[d] for d in r["domains"]],
             "models": ", ".join(r["models"]) if isinstance(r["models"], list) else r["models"],
             "access": r["access"], "report": {"id": r["card"], "title": r["card"], "url": r["url"]}, "coverage": [],
             "ai_ratings": r["votes"]["severity"], "history": [], "own": r["own"], "status": STATUS[r["codes"]["action_level"]],
-            "status_date": r["date"], "responded": None if r["codes"]["action_level"] == "None" else r["date"], "met_standard": None, "text": r["finding"], "quote": r["quote"],
+            "status_date": when, "responded": None if r["codes"]["action_level"] == "None" else when, "met_standard": None, "text": r["finding"], "quote": r["quote"],
             "fix": {"tested": r["codes"]["fix_tested"]}, "human_reviewed": bool(r.get("human_reviewed"))}
 
 

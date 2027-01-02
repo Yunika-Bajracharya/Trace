@@ -1,0 +1,85 @@
+# A daily run of the pipeline, one job per lab.
+#
+# To turn this on, someone with write access to the repository does three things:
+#   1. Settings -> Secrets and variables -> Actions -> New repository secret,
+#      named TRACE_LLM_KEY, holding the OpenRouter key.
+#   2. Copy this file to .github/workflows/trace-daily.yml ON THE DEFAULT BRANCH.
+#      GitHub only runs scheduled workflows from the default branch, wherever the
+#      work itself lives. This file does its work on the frontier-labs branch.
+#   3. Actions -> TRACE daily -> Run workflow, to check it before leaving it to the clock.
+#
+# Only free models are called, so a run cannot spend the shared credit. Findings the two
+# judges disagree on are recorded as "split" and left for a person; nothing is guessed.
+name: TRACE daily
+
+on:
+  schedule:
+    - cron: "17 2 * * *"      # 02:17 UTC, which is 07:17 in Pakistan
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "One lab, or leave empty for every lab with an index"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trace-daily          # never two runs writing the same records
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 1         # the free models throttle hard; one lab at a time
+      fail-fast: false        # one lab failing must not hide another lab's result
+      matrix:
+        lab: [OpenAI, Anthropic]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: frontier-labs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet pypdf
+        working-directory: frontier-labs
+
+      - name: Run the pipeline
+        if: github.event.inputs.lab == '' || github.event.inputs.lab == matrix.lab
+        working-directory: frontier-labs
+        env:
+          TRACE_LLM_URL: https://openrouter.ai/api/v1
+          TRACE_LLM_KEY: ${{ secrets.TRACE_LLM_KEY }}
+        run: python -m trace_labs.pipeline "${{ matrix.lab }}"
+
+      - name: Save whatever the run produced
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add frontier-labs
+          if git diff --cached --quiet; then
+            echo "nothing new today"
+            exit 0
+          fi
+          git commit -m "Daily run: ${{ matrix.lab }}"
+          # another lab's job may have pushed first, so take its commits and put ours on top
+          for i in 1 2 3; do
+            git pull --rebase --quiet origin frontier-labs && git push origin HEAD:frontier-labs && exit 0
+            sleep 15
+          done
+          echo "could not push after three tries"
+          exit 1
+
+      - name: Keep the log even when the run failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: records-${{ matrix.lab }}
+          path: frontier-labs/data/records/
+          if-no-files-found: ignore

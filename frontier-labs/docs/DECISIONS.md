@@ -26,6 +26,15 @@ These are borrowed ideas, not a claim that the standards apply to AI labs.
 - **Reporting clock:** California's SB 53 gives developers 15 days from discovery to report a critical safety incident to the state.
   Most disclosures here would not meet that legal definition, so our time-to-disclose figure is a description, not a compliance test.
 
+## Added 2 Jan 2027, building the automated tracker
+
+| # | Decision | Why | Evidence |
+|---|---|---|---|
+| 8 | The pipeline covers all of 2026 by default, not just since the study's cutoff | Kunal's Run1 note sets the year as the scope. The cutoff belongs to the study we are extending, not to our own run | OpenAI's 9 cards from January to August were already downloaded and had simply never been read |
+| 9 | A response may only be found in a document published **after** the finding's own card | Without that limit a finding matches its own card and the lab appears to have answered itself | A test fails if the limit is removed. For OpenAI, 31 of 38 outside findings have any later document at all |
+| 10 | One pattern per lab for finding new cards, with named groups, and shared handling of dates and links | A date may be `2026-09-03` or `September 2026`, and a link may be a slug or a full address. Holding that in code rather than in each lab's entry means a new lab usually needs one line | Anthropic needed no new code: 14 of 14 cards matched, with no card added twice |
+| 11 | A run is scheduled per lab, one at a time, and commits only what changed | The free judges throttle hard, and two runs writing the same records would clash | Running two model jobs at once on 31 Dec caused the rate-limit failures that left 727 findings unlabelled |
+
 ## Not built, on purpose
 
 - No database or scheduler here. Those exist in Yunika's stack; add this as a step there once the team agrees.

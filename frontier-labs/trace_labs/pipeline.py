@@ -1,6 +1,6 @@
 """One command for one lab: find new cards, read them, label them, write the records.
 
-python -m trace_labs.pipeline OpenAI [SINCE]      SINCE defaults to 2026-08-29, the study's cutoff
+python -m trace_labs.pipeline OpenAI [SINCE]      SINCE narrows which cards are read; the records always cover CUTOFF on
 python -m trace_labs.pipeline OpenAI --dry        say what each step would do, call nothing
 
 Free models only, so nothing can be charged. Every step resumes, so a second run does no new work.
@@ -14,9 +14,9 @@ from concurrent.futures import ThreadPoolExecutor
 from . import findings as F
 from .batch import FREE, respond, run as run_free, severity
 from .cards import CARDS, DIR, INDEX, fetch_card, find
-from .review import make as review_page
+from .trace import later, later_build
 
-CUTOFF = "2026-08-29"
+CUTOFF = "2026-01-01"  # Run1 covers 2026; pass a later date to narrow it
 NAMES = ("intellect", "particle")
 
 
@@ -75,8 +75,19 @@ def run(lab: str, since: str = CUTOFF, names=NAMES, dry: bool = False) -> int:
              ("read cards for findings", lambda: F.extract(since, [FREE[n] for n in names], 2, lab))]
     steps += [(name, lambda w=who, o=out, j=judge, s=size: run_free(j, names, to_label(lab, since, w), F.RUNS / o, 2, s))
               for name, who, out, judge, size in LABEL]
-    steps.append(("write the records", lambda: F.build_free(since)))
-    steps.append(("build the review queue", lambda: review_page(lab)))
+    def records():
+        # always the whole scope: a narrower `since` must not drop the other labs out of the shared record
+        F.build_free(CUTOFF)
+
+    def responses():
+        """Has the lab answered any of these findings in something it published later? Then rebuild, so the
+        answer reaches the records and the dashboard export instead of sitting in a file nobody reads."""
+        n = later(lab)
+        later_build()
+        F.build_free(CUTOFF)
+        return n
+
+    steps += [("write the records", records), ("search later documents for responses", responses)]
 
     cards = F.cards(since, lab)
     print(f"{lab}, cards since {since}: {len(cards)} in scope, {len(missing_text(cards))} with no text saved")
@@ -101,7 +112,6 @@ def run(lab: str, since: str = CUTOFF, names=NAMES, dry: bool = False) -> int:
     print(f"\n{lab}: problems: {problems or 'none'}")
     print("needs a person:", ", ".join(f"{len(v)} {k.replace('_', ' ')}" for k, v in left.items()))
     (F.OUT / f"needs_a_person_{lab.replace(' ', '_').lower()}.json").write_text(json.dumps(left, indent=1) + "\n")
-    print("open docs/review.html to decide them")
     return len(problems)
 
 

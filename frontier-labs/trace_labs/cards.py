@@ -18,10 +18,33 @@ CARDS = ROOT / "config" / "cards.json"
 DIR = ROOT / "data" / "private" / "cards"
 
 
-# Where each lab lists its own cards, with the title and date it gives them. Run1 starts at 2026.
-INDEX = {"OpenAI": {"url": "https://deploymentsafety.openai.com/", "base": "https://deploymentsafety.openai.com/",
-                    "row": r'"title":\[0,"([^"]+)"\],"date":\[0,"(\d{4}-\d\d-\d\d)"\],"href":\[0,"/([a-z0-9-]+)"\]'}}
+# Where each lab lists its own cards. One row of that page must give a title, a date and a link, in named groups.
+# A date may be "2026-09-03" or "September 2026"; a link may be a slug or a full address.
+INDEX = {
+    "OpenAI": {"url": "https://deploymentsafety.openai.com/", "base": "https://deploymentsafety.openai.com/",
+               "row": r'"title":\[0,"(?P<title>[^"]+)"\],"date":\[0,"(?P<date>\d{4}-\d\d-\d\d)"\],"href":\[0,"/(?P<href>[a-z0-9-]+)"\]'},
+    "Anthropic": {"url": "https://www.anthropic.com/system-cards", "base": "https://www.anthropic.com/",
+                  "row": r'<p>(?P<title>[^<]{3,80})</p>.{0,300}?<p>(?P<date>[A-Z][a-z]+ 20\d\d)</p>.{0,400}?<a href="(?P<href>https?://[^"]*?system-card[^"]*)"'},
+}
 SINCE = "2026-01-01"
+MONTHS = {m: f"{n:02d}" for n, m in enumerate(
+    "January February March April May June July August September October November December".split(), 1)}
+
+
+def as_date(text: str) -> str:
+    """"2026-09-03" unchanged; "September 2026" -> "2026-09". A month with no day is how Anthropic dates its cards."""
+    month, _, year = text.partition(" ")
+    return f"{year}-{MONTHS[month]}" if month in MONTHS else text
+
+
+def same_page(url: str) -> str:
+    """One spelling for comparing links: http/https and a leading www. are not a different page."""
+    return re.sub(r"^https?://(www\.)?", "", url.rstrip("/"))
+
+
+def slug_of(url: str) -> str:
+    """The id we give a card. Anthropic ends every link with -system-card, which says nothing about which card it is."""
+    return re.sub(r"-(system|model)-card$", "", url.rstrip("/").rsplit("/", 1)[-1])
 # Images, sound, voice and classifier cards: listed so coverage can be checked, left out of the frontier text and agent scope.
 PRODUCT = re.compile(r"(?i)image|sound|video|sora|voice|live|dots|csam|transcribe|realtime")
 
@@ -32,14 +55,21 @@ def find(lab: str, write: bool = True) -> list[dict]:
     outcome, status, body = get(cfg["url"], 60)
     if outcome != "ok":
         raise SystemExit(f"{lab} index not readable: {outcome} {status}")
-    rows = re.findall(cfg["row"], html.unescape(body.decode("utf-8", "replace")))
+    rows = [m.groupdict() for m in re.finditer(cfg["row"], html.unescape(body.decode("utf-8", "replace")), re.S)]
     if not rows:
         raise SystemExit(f"{lab} index gave no cards: the page layout has changed")
     cards = json.loads(CARDS.read_text())
-    have = {c["url"].rstrip("/") for c in cards}
-    new = [{"id": slug, "lab": lab, "date": date, "url": cfg["base"] + slug + "/", "title": title,
-            "scope": "product" if PRODUCT.search(slug) else "frontier"}
-           for title, date, slug in rows if cfg["base"] + slug not in have and date >= SINCE]
+    have = {same_page(c["url"]) for c in cards} | {c["id"] for c in cards}
+    seen, new = set(), []
+    for r in rows:
+        url = r["href"] if r["href"].startswith("http") else cfg["base"] + r["href"] + "/"
+        slug, date = slug_of(url), as_date(r["date"])
+        # SINCE is trimmed to the date's own length, so a card dated "2026-01" is not read as older than "2026-01-01"
+        if same_page(url) in have or slug in have or slug in seen or date < SINCE[:len(date)]:
+            continue
+        seen.add(slug)
+        new.append({"id": slug, "lab": lab, "date": date, "url": url, "title": r["title"].strip(),
+                    "scope": "product" if PRODUCT.search(slug) else "frontier"})
     print(f"{lab}: {len(rows)} cards listed, {len(new)} not in config/cards.json")
     for c in sorted(new, key=lambda c: c["date"]):
         print(f"  {c['date']}  {c['scope']:8} {c['id']}")

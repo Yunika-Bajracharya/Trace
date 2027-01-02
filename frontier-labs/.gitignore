@@ -6,3 +6,6 @@ data/private/
 .env
 .claude/
 for-drive/
+# working notes and an old draft, not for the team repo
+docs/REVIEW.md
+docs/report.html
